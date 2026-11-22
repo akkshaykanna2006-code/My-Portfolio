@@ -1,7 +1,7 @@
 /**
  * Main Application Logic for Akkshay Kanna M Portfolio
- * Pure Vanilla JavaScript (ES6+) - Enhanced with 6 Aesthetic Themes,
- * Command Palette (Ctrl+K), Preset Scam Tests, Typing Indicator, Web Audio & Confetti.
+ * Executive Classy Edition (Champagne Gold & Obsidian Palette)
+ * Color-Matched to Black Tailored Suit Studio Portrait
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -47,40 +47,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (type === 'blip') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-        gain.gain.setValueAtTime(0.06, now);
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.08);
+        gain.gain.setValueAtTime(0.05, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
         osc.start(now);
         osc.stop(now + 0.08);
       } else if (type === 'pop') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(580, now);
-        osc.frequency.exponentialRampToValueAtTime(320, now + 0.06);
-        gain.gain.setValueAtTime(0.07, now);
+        osc.frequency.setValueAtTime(659.25, now);
+        osc.frequency.exponentialRampToValueAtTime(329.63, now + 0.06);
+        gain.gain.setValueAtTime(0.06, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
         osc.start(now);
         osc.stop(now + 0.06);
       } else if (type === 'chime') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.setValueAtTime(659.25, now + 0.08);
-        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        osc.frequency.setValueAtTime(659.25, now + 0.09);
+        osc.frequency.setValueAtTime(783.99, now + 0.18);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      } else if (type === 'success') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
         gain.gain.setValueAtTime(0.08, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
         osc.start(now);
         osc.stop(now + 0.28);
-      } else if (type === 'success') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.start(now);
-        osc.stop(now + 0.25);
       }
     } catch (e) {
-      // Audio autoplay policy fallback
+      // Audio policy fallback
     }
   }
 
@@ -114,12 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Bind sound to elements with .sound-btn
-  document.querySelectorAll('.sound-btn, .btn, .nav-link, .skill-tab, .role-pill, .cmd-pill').forEach(el => {
+  document.querySelectorAll('.sound-btn, .btn, .nav-link, .skill-tab, .matcher-pill, .cmd-pill, .preset-pill').forEach(el => {
     el.addEventListener('click', () => playUiSound('pop'));
   });
 
   // ===================================================================
-  // 3. MULTI-THEME SELECTOR (6 CURATED AESTHETICS + DOCK)
+  // 3. CLASSY THEME SELECTOR (CHAMPAGNE, PLATINUM, TUXEDO, EMERALD, IVORY)
   // ===================================================================
   const themeMenuBtn = document.getElementById('theme-menu-btn');
   const themeDropdown = document.getElementById('theme-dropdown');
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dockThemeButtons = document.querySelectorAll('.dock-theme-btn');
   const htmlRoot = document.documentElement;
 
-  const savedTheme = localStorage.getItem('akkshay_portfolio_theme') || 'midnight';
+  const savedTheme = localStorage.getItem('akkshay_portfolio_theme') || 'champagne';
   applyTheme(savedTheme);
 
   function applyTheme(themeName) {
@@ -182,12 +182,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const selected = btn.getAttribute('data-theme');
       applyTheme(selected);
       playUiSound('chime');
-      showToast(`Aesthetic style updated ✨`);
+      showToast(`Classy aesthetic updated ✨`);
     });
   });
 
   // ===================================================================
-  // 4. COMMAND PALETTE (CTRL+K / CMD+K SPOTLIGHT SEARCH)
+  // 4. COMMAND PALETTE (CTRL+K SPOTLIGHT SEARCH)
   // ===================================================================
   const cmdPaletteModal = document.getElementById('cmd-palette-modal');
   const cmdPaletteBtn = document.getElementById('cmd-palette-btn');
@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 6. INTERACTIVE MOUSE SPOTLIGHT ON CARDS
+  // 6. CARD MOUSE SPOTLIGHT (SUBTLE GOLD TINT)
   // ===================================================================
   const glassCards = document.querySelectorAll('.glass-card');
   glassCards.forEach(card => {
@@ -304,26 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 7. 3D TILT EFFECT FOR PROFILE CARD
-  // ===================================================================
-  const tiltCard = document.getElementById('profile-card');
-  if (tiltCard && window.innerWidth > 768) {
-    tiltCard.addEventListener('mousemove', (e) => {
-      const rect = tiltCard.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      const rotateX = -(y / rect.height) * 12;
-      const rotateY = (x / rect.width) * 12;
-      tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-
-    tiltCard.addEventListener('mouseleave', () => {
-      tiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-    });
-  }
-
-  // ===================================================================
-  // 8. MOBILE MENU TOGGLE
+  // 7. MOBILE MENU TOGGLE
   // ===================================================================
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.getElementById('nav-links');
@@ -347,14 +328,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 9. TYPEWRITER EFFECT
+  // 8. CLASSY TYPEWRITER EFFECT
   // ===================================================================
   const typewriterElement = document.getElementById('typewriter');
   const roles = [
-    'MCA in AI & Data Science Student',
-    'Aspiring Software Developer',
-    'Front-End & Web App Builder',
-    'Real-Time Systems & AI Enthusiast'
+    'Artificial Intelligence & Data Science',
+    'Full-Stack Web Engineering',
+    'Real-Time Message Architecture',
+    'Applied Cybersecurity & Threat Detection'
   ];
 
   let roleIndex = 0;
@@ -377,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (!isDeleting && charIndex === currentRole.length) {
-      typeSpeed = 1600;
+      typeSpeed = 1800;
       isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
@@ -391,9 +372,9 @@ document.addEventListener('DOMContentLoaded', () => {
   typeEffect();
 
   // ===================================================================
-  // 10. RECRUITER ROLE MATCH INTERACTIVE WIDGET
+  // 9. RECRUITER ROLE MATCH INTERACTIVE MODULE
   // ===================================================================
-  const rolePills = document.querySelectorAll('.role-pill');
+  const rolePills = document.querySelectorAll('.matcher-pill');
   const matchPercent = document.getElementById('match-percent');
   const matchTitle = document.getElementById('match-title');
   const matchText = document.getElementById('match-text');
@@ -403,20 +384,20 @@ document.addEventListener('DOMContentLoaded', () => {
     frontend: {
       percent: "98%",
       title: "Front-End Developer Role",
-      desc: "Direct internship experience at Pinnacle Systems crafting responsive web pages in semantic HTML5, CSS3, and modern JavaScript (ES6+). Sound foundational grasp of React components, state hierarchies, CSS Grid/Flexbox, cross-browser compatibility, and client-side performance.",
-      skills: ["HTML5 & CSS3", "JavaScript (ES6+)", "React (Basics)", "AJAX", "Responsive Layouts", "UI/UX Best Practices"]
+      desc: "Direct internship experience at Pinnacle Systems crafting responsive web layouts in semantic HTML5, CSS3, and modern JavaScript (ES6+). Sound foundational grasp of React components, state hierarchies, CSS Grid/Flexbox, cross-browser compatibility, and client-side performance.",
+      skills: ["HTML5 & CSS3", "JavaScript (ES6+)", "React (Basics)", "AJAX Streaming", "UI/UX Architecture"]
     },
     fullstack: {
       percent: "96%",
       title: "Full-Stack Web Developer Role",
       desc: "Proven track record engineering complete full-stack web platforms: Real-Time Chat System with AJAX message streaming, OTP verification, and administrative monitoring; paired with relational MySQL database modeling, secure PHP endpoints, and input sanitization.",
-      skills: ["JavaScript", "PHP", "MySQL & Relational SQL", "AJAX", "Authentication & OTP", "App Security", "XAMPP"]
+      skills: ["JavaScript", "PHP", "MySQL & Relational SQL", "AJAX Polling", "Authentication & OTP", "App Security", "XAMPP"]
     },
     ai: {
       percent: "94%",
       title: "AI & Python Developer Role",
       desc: "Pursuing MCA with deep specialization in Artificial Intelligence & Data Science at Amrita Vishwa Vidyapeetham. Built ScamShield AI featuring rule-based heuristic scoring and OCR screenshot text extraction via Tesseract.js. Certified by Infosys Springboard in AI and IoT.",
-      skills: ["Python", "Machine Learning Concepts", "Tesseract.js OCR", "Threat Classification", "Data Analysis", "Infosys Springboard AI"]
+      skills: ["Python", "Machine Learning Paradigms", "Tesseract.js OCR", "Threat Classification", "Data Analytics", "Infosys Springboard AI"]
     },
     entry: {
       percent: "100%",
@@ -440,12 +421,12 @@ document.addEventListener('DOMContentLoaded', () => {
       matchPercent.textContent = data.percent;
       matchTitle.textContent = data.title;
       matchText.textContent = data.desc;
-      matchSkillsTags.innerHTML = data.skills.map(s => `<span class="badge badge-accent">${s}</span>`).join(' ');
+      matchSkillsTags.innerHTML = data.skills.map(s => `<span class="classy-tag">${s}</span>`).join(' ');
     });
   });
 
   // ===================================================================
-  // 11. SKILLS FILTERING TABS
+  // 10. SKILLS FILTERING TABS
   // ===================================================================
   const skillTabs = document.querySelectorAll('.skill-tab');
   const skillCards = document.querySelectorAll('.skill-card');
@@ -469,18 +450,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 12. SCAMSHIELD AI INTERACTIVE RISK ENGINE & 1-CLICK PRESETS
+  // 11. SCAMSHIELD AI INTERACTIVE RISK ENGINE & 1-CLICK PRESETS
   // ===================================================================
   const scamInput = document.getElementById('scam-test-input');
   const scamBtn = document.getElementById('scam-analyze-btn');
   const riskBadge = document.getElementById('risk-score-badge');
   const riskExplanation = document.getElementById('risk-explanation');
-  const presetButtons = document.querySelectorAll('.preset-btn');
+  const presetButtons = document.querySelectorAll('.preset-pill');
 
   const PRESETS = {
-    phish: "URGENT: Your bank account is locked! Click http://secure-verify-alert.com/login now to prevent permanent suspension",
+    phish: "URGENT: Your bank account is locked! Click http://secure-verify-alert.com/login now to prevent suspension",
     job: "Congratulations! You have been selected for Amazon Work From Home. Daily salary 5000 INR. Send registration fee to activate account immediately.",
-    safe: "Hi Akkshay, please review the latest front-end pull request on GitHub when you get a moment. Looking forward to our sprint sync."
+    safe: "Hi Akkshay, please review the latest pull request on GitHub when you get a moment. Looking forward to our sprint sync."
   };
 
   presetButtons.forEach(btn => {
@@ -517,7 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
     financialWords.forEach(w => {
       if (lower.includes(w)) {
         score += 20;
-        triggers.push(`Financial/reward cue "${w}"`);
+        triggers.push(`Financial trigger "${w}"`);
       }
     });
 
@@ -574,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 13. REAL-TIME CHAT SIMULATOR WITH TYPING INDICATOR
+  // 12. REAL-TIME CHAT SIMULATOR WITH TYPING INDICATOR
   // ===================================================================
   const chatInput = document.getElementById('chat-sim-input');
   const chatSendBtn = document.getElementById('chat-sim-send');
@@ -592,10 +573,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function appendChatMessage(text, isOutgoing) {
     if (!chatBox) return;
     const bubble = document.createElement('div');
-    bubble.className = `chat-bubble ${isOutgoing ? 'outgoing' : 'incoming'}`;
+    bubble.className = `chat-entry ${isOutgoing ? 'outgoing' : 'incoming'}`;
     
     if (!isOutgoing) {
-      bubble.innerHTML = `<span class="sender-name">Akkshay Kanna:</span> ${text}`;
+      bubble.innerHTML = `<span class="chat-sender">Akkshay Kanna:</span> ${text}`;
     } else {
       bubble.textContent = text;
     }
@@ -632,7 +613,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 14. PROJECT DETAILS MODAL
+  // 13. PROJECT DETAILS MODAL
   // ===================================================================
   const modal = document.getElementById('project-modal');
   const modalClose = document.getElementById('modal-close');
@@ -678,28 +659,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
       modalBody.innerHTML = `
         <div style="margin-bottom: 16px;">
-          <span class="badge badge-accent">${data.badge}</span>
+          <span class="gold-badge">${data.badge}</span>
         </div>
-        <h2 style="font-size: 1.8rem; margin-bottom: 14px;">${data.title}</h2>
+        <h2 style="font-size: 1.8rem; margin-bottom: 14px; font-family: var(--font-serif);">${data.title}</h2>
         <p style="font-size: 1rem; line-height: 1.7; margin-bottom: 24px; color: var(--text-secondary);">${data.overview}</p>
         
-        <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: var(--accent-cyan);">Technical Architecture & Highlights</h3>
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--accent-gold); font-family: var(--font-serif);">Technical Architecture & Highlights</h3>
         <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
           ${data.architecture.map(item => `
             <li style="display: flex; gap: 10px; font-size: 0.95rem; line-height: 1.6;">
-              <i class="fa-solid fa-circle-check" style="color: var(--accent-emerald); margin-top: 4px; flex-shrink: 0;"></i>
+              <i class="fa-solid fa-check" style="color: var(--accent-gold); margin-top: 4px; flex-shrink: 0;"></i>
               <span>${item}</span>
             </li>
           `).join('')}
         </ul>
 
-        <h3 style="font-size: 1.1rem; margin-bottom: 12px; color: var(--text-primary);">Tech Stack & Tools</h3>
+        <h3 style="font-size: 1.1rem; margin-bottom: 12px; color: var(--text-primary); font-family: var(--font-serif);">Tech Stack & Frameworks</h3>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;">
-          ${data.stack.map(s => `<span class="badge">${s}</span>`).join('')}
+          ${data.stack.map(s => `<span class="classy-tag">${s}</span>`).join('')}
         </div>
 
-        <div style="padding: 14px; background: rgba(99, 102, 241, 0.08); border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.2);">
-          <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-award"></i> Outcome:</strong>
+        <div style="padding: 14px; background: rgba(212, 175, 55, 0.08); border-radius: 8px; border: 1px solid var(--border-color);">
+          <strong style="color: var(--accent-gold);"><i class="fa-solid fa-award"></i> Outcome:</strong>
           <span style="font-size: 0.9rem; color: var(--text-secondary); margin-left: 6px;">${data.deliverables}</span>
         </div>
       `;
@@ -722,7 +703,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 15. COPY TO CLIPBOARD & TOAST
+  // 14. COPY TO CLIPBOARD & TOAST
   // ===================================================================
   const copyButtons = document.querySelectorAll('.copy-btn');
   const toast = document.getElementById('toast');
@@ -755,7 +736,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 16. CONTACT FORM SUBMISSION
+  // 15. CONTACT FORM SUBMISSION
   // ===================================================================
   const contactForm = document.getElementById('portfolio-contact-form');
   if (contactForm) {
@@ -768,9 +749,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       launchConfetti();
       playUiSound('success');
-      showToast("Launching your email client to send message... 🚀");
+      showToast("Launching your email client to dispatch message... ✉️");
 
-      const mailtoUri = `mailto:nairmakkshaykanna006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Hi Akkshay,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+      const mailtoUri = `mailto:nairmakkshaykanna006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Dear Akkshay,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
       
       setTimeout(() => {
         window.location.href = mailtoUri;
@@ -779,7 +760,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 17. ACTIVE NAV LINK ON SCROLL
+  // 16. ACTIVE NAV LINK ON SCROLL
   // ===================================================================
   const sections = document.querySelectorAll('section[id]');
   const navItems = document.querySelectorAll('.nav-links .nav-link');
@@ -804,7 +785,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 18. PURE VANILLA CANVAS CONFETTI EFFECT
+  // 17. CLASSY METALLIC GOLD CANVAS CONFETTI
   // ===================================================================
   const confettiCanvas = document.getElementById('confetti-canvas');
   let confettiCtx = null;
@@ -825,18 +806,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!confettiCanvas || !confettiCtx) return;
 
     confettiPieces = [];
-    const colors = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#a855f7'];
+    const colors = ['#d4af37', '#c5a880', '#fef3c7', '#ffffff', '#e2e8f0', '#94a3b8'];
 
     for (let i = 0; i < 90; i++) {
       confettiPieces.push({
         x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
         y: window.innerHeight * 0.4 + (Math.random() - 0.5) * 100,
-        vx: (Math.random() - 0.5) * 14,
-        vy: Math.random() * -12 - 4,
+        vx: (Math.random() - 0.5) * 12,
+        vy: Math.random() * -10 - 4,
         size: Math.random() * 8 + 4,
         color: colors[Math.floor(Math.random() * colors.length)],
         rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - 0.5) * 10,
+        rotationSpeed: (Math.random() - 0.5) * 8,
         opacity: 1
       });
     }
