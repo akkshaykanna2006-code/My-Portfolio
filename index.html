@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Akkshay Kanna M - MCA (Artificial Intelligence & Data Science) | Aspiring Software Developer Portfolio. Explore full-stack projects, AI detection systems, and front-end work.">
+  <meta name="description" content="Akkshay Kanna M - MCA (Artificial Intelligence & Data Science) | Aspiring Software Developer Portfolio. Explore full-stack projects, AI scam detection systems, and front-end work.">
   <meta name="keywords" content="Akkshay Kanna, Software Developer, AI & Data Science, MCA, Portfolio, Front-End Developer, Web Development, Full Stack">
   <meta name="author" content="Akkshay Kanna M">
   
@@ -17,12 +17,12 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome Icons for high compatibility -->
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Main Stylesheet -->
@@ -33,10 +33,17 @@
   <!-- Top Reading Scroll Progress Bar -->
   <div id="scroll-progress" class="scroll-progress"></div>
 
-  <!-- Background Canvas for Ambient Star/Particle Effect -->
+  <!-- Ambient Organic Aurora Blur Mesh Blobs -->
+  <div class="ambient-aurora">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- Background Canvas for Interactive Constellation Network -->
   <canvas id="ambient-canvas"></canvas>
 
-  <!-- Confetti Canvas for Celebratory Moments -->
+  <!-- Canvas for Celebratory Confetti Explosions -->
   <canvas id="confetti-canvas"></canvas>
 
   <!-- Navigation Bar -->
@@ -49,9 +56,9 @@
 
       <nav class="nav-links" id="nav-links">
         <a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut"></i> About</a>
-        <a href="#match" class="nav-link"><i class="fa-solid fa-bullseye"></i> Role Match</a>
-        <a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> Skills</a>
+        <a href="#match" class="nav-link"><i class="fa-solid fa-bullseye"></i> Role Fit</a>
         <a href="#projects" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Projects</a>
+        <a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> Skills</a>
         <a href="#experience" class="nav-link"><i class="fa-solid fa-briefcase"></i> Experience</a>
         <a href="#education" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Education</a>
         <a href="#achievements" class="nav-link"><i class="fa-solid fa-award"></i> Highlights</a>
@@ -59,50 +66,61 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- Spotlight / Command Palette Quick Trigger -->
+        <button id="cmd-palette-btn" class="cmd-pill sound-btn" title="Open Command Palette (Ctrl+K or ⌘K)" aria-label="Open Command Palette">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span class="cmd-text">Search</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
         <!-- Sound FX Toggle Button -->
-        <button id="sound-toggle-btn" class="icon-btn" title="Toggle UI Sound Effects" aria-label="Toggle Sound Effects">
+        <button id="sound-toggle-btn" class="icon-btn sound-btn" title="Toggle UI Sound Effects" aria-label="Toggle Sound Effects">
           <i class="fa-solid fa-volume-high"></i>
         </button>
 
         <!-- Theme Picker Popover Toggle Button -->
         <div class="theme-picker-wrapper">
-          <button id="theme-menu-btn" class="icon-btn" title="Change Theme Style" aria-label="Change Theme">
+          <button id="theme-menu-btn" class="icon-btn sound-btn" title="Change Theme Palette" aria-label="Change Theme">
             <i class="fa-solid fa-palette"></i>
           </button>
           
-          <!-- Dropdown Theme Palette -->
+          <!-- Dropdown Theme Palette with 6 Curated Aesthetics -->
           <div id="theme-dropdown" class="theme-dropdown">
-            <div class="theme-dropdown-header">Choose Aesthetic</div>
+            <div class="theme-dropdown-header">Choose Aesthetic Style</div>
             <button class="theme-opt active" data-theme="midnight">
               <span class="theme-swatch midnight"></span>
-              <span>Midnight Cyber</span>
+              <span>Obsidian Violet</span>
             </button>
             <button class="theme-opt" data-theme="cyberpunk">
               <span class="theme-swatch cyberpunk"></span>
-              <span>Cyberpunk Neon</span>
+              <span>Cyberpunk 2077</span>
             </button>
             <button class="theme-opt" data-theme="matrix">
               <span class="theme-swatch matrix"></span>
-              <span>Matrix Emerald</span>
+              <span>Emerald Matrix</span>
             </button>
             <button class="theme-opt" data-theme="synthwave">
               <span class="theme-swatch synthwave"></span>
-              <span>Sunset Synthwave</span>
+              <span>Tokyo Synthwave</span>
+            </button>
+            <button class="theme-opt" data-theme="mocha">
+              <span class="theme-swatch mocha"></span>
+              <span>Warm Mocha Noir</span>
             </button>
             <button class="theme-opt" data-theme="light">
               <span class="theme-swatch light"></span>
-              <span>Clean Daylight</span>
+              <span>Frost Luxury Light</span>
             </button>
           </div>
         </div>
 
         <!-- Terminal Trigger Button -->
-        <button id="terminal-toggle-btn" class="icon-btn" title="Open Interactive Dev Terminal (Ctrl + `)" aria-label="Open Terminal">
+        <button id="terminal-toggle-btn" class="icon-btn sound-btn" title="Open Interactive Dev Terminal (Ctrl + `)" aria-label="Open Terminal">
           <i class="fa-solid fa-terminal"></i>
         </button>
 
         <!-- Mobile Menu Hamburger -->
-        <button id="mobile-menu-btn" class="icon-btn mobile-only" title="Toggle Navigation Menu" aria-label="Open Menu">
+        <button id="mobile-menu-btn" class="icon-btn mobile-only sound-btn" title="Toggle Navigation Menu" aria-label="Open Menu">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -133,20 +151,20 @@
 
           <p class="hero-bio">
             MCA student specializing in <strong>Artificial Intelligence & Data Science</strong> at 
-            <em>Amrita Vishwa Vidyapeetham</em>, with a solid BCA background and front-end internship experience at Pinnacle Systems. 
-            Focused on building smart web applications, real-time messaging, and cyber threat detection platforms with crisp, performant code.
+            <em>Amrita Vishwa Vidyapeetham</em>, with a solid BCA foundation and front-end development internship experience at Pinnacle Systems. 
+            Passionate about building scalable full-stack web applications, real-time messaging systems, and cyber security scam detection tools with clean, high-performance code.
           </p>
 
           <!-- Action Buttons -->
           <div class="hero-cta-group">
             <a href="#projects" class="btn btn-primary sound-btn">
-              <i class="fa-solid fa-rocket"></i> View My Work
+              <i class="fa-solid fa-rocket"></i> View Featured Work
             </a>
             <a href="resume.html" target="_blank" class="btn btn-secondary sound-btn">
               <i class="fa-solid fa-file-pdf"></i> View & Print Resume
             </a>
             <a href="#contact" class="btn btn-outline sound-btn confetti-trigger">
-              <i class="fa-solid fa-envelope"></i> Let's Connect
+              <i class="fa-solid fa-paper-plane"></i> Let's Connect
             </a>
           </div>
 
@@ -184,6 +202,10 @@
               <i class="fa-solid fa-trophy"></i>
               <span>Athletics: <em>Throwball & Dance Winner</em></span>
             </div>
+            <div class="vibe-item">
+              <i class="fa-solid fa-brain"></i>
+              <span>Exploring: <em>Next-Gen AI Agents</em></span>
+            </div>
           </div>
         </div>
 
@@ -203,7 +225,7 @@
               </div>
               <div class="profile-info">
                 <h3>Akkshay Kanna M</h3>
-                <p>Aspiring Software Engineer</p>
+                <p>Aspiring Software Developer</p>
                 <div class="profile-location">
                   <i class="fa-solid fa-compass"></i> Kochi / Erode, India
                 </div>
@@ -261,12 +283,12 @@
 
       <!-- Scroll Indicator -->
       <a href="#about" class="scroll-down-indicator sound-btn" aria-label="Scroll Down">
-        <span>Explore More</span>
+        <span>Explore Story & Work</span>
         <i class="fa-solid fa-chevron-down"></i>
       </a>
     </section>
 
-    <!-- ABOUT SECTION -->
+    <!-- BENTO GRID ABOUT SECTION -->
     <section id="about" class="section about-section">
       <div class="section-container">
         <div class="section-badge">
@@ -274,84 +296,94 @@
         </div>
         <h2 class="section-title">Driven by Curiosity, Grounded in Engineering</h2>
         <p class="section-subtitle">
-          From full-stack development to AI scam detection and campus leadership, here is what shapes my journey.
+          From full-stack development to AI scam detection and student body leadership, here is what shapes my journey.
         </p>
 
-        <div class="about-grid">
-          <!-- Story Card -->
-          <div class="glass-card story-card">
+        <!-- Modern Bento Grid Layout -->
+        <div class="bento-grid">
+          
+          <!-- Bento Card 1: Core Story (Large 2-column span) -->
+          <div class="glass-card bento-card bento-span-2">
             <h3 class="card-heading">
               <i class="fa-solid fa-book-open gradient-icon"></i>
-              Who I Am
+              Who I Am & My Mission
             </h3>
             <p>
               I am currently pursuing my <strong>Master of Computer Applications (MCA)</strong> specializing in 
               <strong>Artificial Intelligence and Data Science</strong> at <em>Amrita Vishwa Vidyapeetham, Kochi Campus</em>. 
-              Before this, I graduated with a <strong>BCA from Kongu Arts and Science College</strong> with a 70% score.
+              Prior to this, I completed my <strong>BCA from Kongu Arts and Science College</strong> with a 70% aggregate score.
             </p>
             <p>
-              My passion lies at the intersection of robust backend logic, responsive modern front-end experiences, 
-              and applying AI/Machine Learning models to solve real-world problems. Whether it's architecting a 
+              My passion lies at the intersection of robust backend architecture, responsive and engaging front-end experiences, 
+              and applying AI / Machine Learning models to solve real-world problems. Whether it's architecting a 
               <strong>real-time chat application with full OTP authentication</strong> or crafting a 
               <strong>rule-based & OCR cyber scam detection suite</strong>, I take pride in shipping clean, reliable code.
             </p>
-            <p>
-              Outside pure technical problem-solving, I believe strongly in communication and high-energy leadership: 
-              serving as a <strong>Students Placement Coordinator</strong>, leading college events as 
-              <strong>Fine Arts Chairman</strong>, and contributing actively to community initiatives through the <strong>National Service Scheme (NSS)</strong>.
-            </p>
 
-            <!-- Language Proficiency Badges -->
             <div class="language-badges">
-              <span class="lang-title"><i class="fa-solid fa-language"></i> Languages:</span>
-              <span class="badge badge-accent">English (Professional)</span>
-              <span class="badge badge-accent">Tamil (Native)</span>
-              <span class="badge badge-accent">Malayalam (Conversational)</span>
+              <span class="lang-title"><i class="fa-solid fa-language"></i> Multilingual:</span>
+              <span class="badge badge-accent"><i class="fa-solid fa-earth-americas"></i> English (Professional)</span>
+              <span class="badge badge-accent"><i class="fa-solid fa-comments"></i> Tamil (Native)</span>
+              <span class="badge badge-accent"><i class="fa-solid fa-comment-dots"></i> Malayalam (Conversational)</span>
             </div>
           </div>
 
-          <!-- Highlight Highlights / Pillars -->
-          <div class="about-pillars">
-            <div class="glass-card pillar-card">
-              <div class="pillar-icon">
-                <i class="fa-solid fa-brain"></i>
-              </div>
-              <div class="pillar-content">
-                <h4>AI & Data Science Focus</h4>
-                <p>Equipped with modern concepts in Machine Learning, OCR pipelines, intelligent data analysis, and predictive threat detection.</p>
-              </div>
+          <!-- Bento Card 2: AI & Data Science Focus -->
+          <div class="glass-card bento-card">
+            <div class="pillar-icon">
+              <i class="fa-solid fa-brain"></i>
             </div>
-
-            <div class="glass-card pillar-card">
-              <div class="pillar-icon">
-                <i class="fa-solid fa-layer-group"></i>
-              </div>
-              <div class="pillar-content">
-                <h4>Full-Stack & Web Engineering</h4>
-                <p>Comfortable across the stack: HTML5, CSS3, JavaScript (ES6+), React basics, PHP, AJAX seamless requests, and MySQL database modeling.</p>
-              </div>
-            </div>
-
-            <div class="glass-card pillar-card">
-              <div class="pillar-icon">
-                <i class="fa-solid fa-users"></i>
-              </div>
-              <div class="pillar-content">
-                <h4>Leadership & People Skills</h4>
-                <p>Placement Coordinator, Fine Arts Chairman, event host, social media manager, and district-level sports and cultural winner.</p>
-              </div>
-            </div>
-
-            <div class="glass-card pillar-card">
-              <div class="pillar-icon">
-                <i class="fa-solid fa-shield-halved"></i>
-              </div>
-              <div class="pillar-content">
-                <h4>Security & Best Practices</h4>
-                <p>Experienced in prepared SQL statements, input sanitation, session protection, password hashing, and audit logging.</p>
-              </div>
+            <h4>AI & Data Science Focus</h4>
+            <p>Equipped with modern concepts in Machine Learning, Optical Character Recognition pipelines (Tesseract.js), intelligent threat pattern classification, and data analysis.</p>
+            <div class="bento-tag-wrap">
+              <span class="badge">Machine Learning</span>
+              <span class="badge">OCR Pipelines</span>
+              <span class="badge">Threat Scoring</span>
             </div>
           </div>
+
+          <!-- Bento Card 3: Full-Stack Web Mastery -->
+          <div class="glass-card bento-card">
+            <div class="pillar-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h4>Full-Stack & Web Engineering</h4>
+            <p>Comfortable across the stack: Semantic HTML5, modern CSS3, JavaScript (ES6+), React component fundamentals, PHP server logic, AJAX seamless requests, and MySQL database modeling.</p>
+            <div class="bento-tag-wrap">
+              <span class="badge">HTML5 / CSS3</span>
+              <span class="badge">JavaScript ES6</span>
+              <span class="badge">PHP & MySQL</span>
+            </div>
+          </div>
+
+          <!-- Bento Card 4: Leadership & Extracurriculars -->
+          <div class="glass-card bento-card">
+            <div class="pillar-icon">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h4>Leadership & People Skills</h4>
+            <p>Proven leadership serving as <strong>Students Placement Coordinator</strong>, leading college fests as <strong>Chairman of Fine Arts</strong>, and contributing to community outreach via <strong>NSS</strong>.</p>
+            <div class="bento-tag-wrap">
+              <span class="badge">Placement Lead</span>
+              <span class="badge">Fine Arts Chair</span>
+              <span class="badge">NSS Member</span>
+            </div>
+          </div>
+
+          <!-- Bento Card 5: Application Security First -->
+          <div class="glass-card bento-card">
+            <div class="pillar-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4>Security & Best Practices</h4>
+            <p>Experienced in prepared SQL statements to prevent injection, robust input validation, email OTP verification, password hashing with Bcrypt, session locks, and administrative audit logging.</p>
+            <div class="bento-tag-wrap">
+              <span class="badge">Prepared SQL</span>
+              <span class="badge">Email OTP</span>
+              <span class="badge">Audit Logging</span>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -401,6 +433,198 @@
               <span class="badge badge-accent">Responsive UI</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION WITH BROWSER MOCKUP FRAMES -->
+    <section id="projects" class="section projects-section">
+      <div class="section-container">
+        <div class="section-badge">
+          <i class="fa-solid fa-folder-open"></i> Portfolio Showcase
+        </div>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Real-world applications built with end-to-end architecture, secure pipelines, and practical utility.</p>
+
+        <div class="projects-grid">
+          
+          <!-- PROJECT 1: ScamShield AI -->
+          <div class="glass-card project-card featured-project">
+            
+            <!-- Browser Window Chrome Bar -->
+            <div class="browser-mockup-header">
+              <div class="browser-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="browser-address-bar">
+                <i class="fa-solid fa-lock"></i>
+                <span>https://scamshield.ai/threat-scanner</span>
+              </div>
+              <span class="featured-ribbon">⭐ Flagship AI</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags" style="margin-bottom: 14px;">
+                <span class="tag tag-ai"><i class="fa-solid fa-shield-virus"></i> AI & Cyber Safety</span>
+                <span class="tag tag-tech">Tesseract.js OCR</span>
+                <span class="tag tag-tech">PHP / MySQL</span>
+                <span class="tag tag-tech">Chart.js</span>
+              </div>
+
+              <h3 class="project-title">ScamShield AI | Intelligent Online Scam Detection Platform</h3>
+              <p class="project-desc">
+                An intelligent web platform engineered to detect phishing URLs, fraudulent messages, suspicious job offers, 
+                and scam campaigns in real-time. Combines optical character recognition with a rule-based risk evaluation engine.
+              </p>
+
+              <div class="project-highlights">
+                <div class="highlight-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Threat Detection Engine:</strong> Keyword matching, regex pattern recognition, and URL risk scoring.</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Integrated OCR Analysis:</strong> Extracts text directly from suspicious screenshots using Tesseract.js.</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Enterprise Security:</strong> Input sanitation, prepared SQL queries, CSRF token checks, and admin audit logs.</span>
+                </div>
+              </div>
+
+              <!-- Interactive Simulator Embedded in Card with Quick Presets -->
+              <div class="interactive-sandbox">
+                <div class="sandbox-header">
+                  <i class="fa-solid fa-flask-vial"></i>
+                  <span>Try the ScamShield Risk Engine Live</span>
+                </div>
+
+                <!-- 1-Click Preset Buttons -->
+                <div class="scam-presets">
+                  <span class="preset-label">Test Presets:</span>
+                  <button class="preset-btn sound-btn" data-preset="phish">🚨 Phishing URL</button>
+                  <button class="preset-btn sound-btn" data-preset="job">💼 Fake Job Offer</button>
+                  <button class="preset-btn sound-btn" data-preset="safe">🟢 Normal Message</button>
+                </div>
+
+                <div class="sandbox-input-group">
+                  <input type="text" id="scam-test-input" placeholder="e.g. Urgent! Click here to claim prize immediately" value="URGENT: Your bank account is locked! Click http://secure-verify-alert.com/login now">
+                  <button id="scam-analyze-btn" class="btn btn-sm btn-primary sound-btn">Analyze Risk</button>
+                </div>
+                <div id="scam-result" class="sandbox-result">
+                  <div class="risk-meter-wrap">
+                    <span class="risk-label">Calculated Risk:</span>
+                    <span id="risk-score-badge" class="risk-badge high">HIGH RISK (88%)</span>
+                  </div>
+                  <p id="risk-explanation" class="risk-text">Flagged triggers: "URGENT", "bank account", suspicious unauthorized domain URL pattern.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="tech-stack-icons">
+                <span title="PHP"><i class="fa-brands fa-php"></i></span>
+                <span title="MySQL"><i class="fa-solid fa-database"></i></span>
+                <span title="JavaScript"><i class="fa-brands fa-js"></i></span>
+                <span title="HTML5"><i class="fa-brands fa-html5"></i></span>
+                <span title="CSS3"><i class="fa-brands fa-css3-alt"></i></span>
+              </div>
+              <button class="btn btn-outline btn-sm modal-trigger sound-btn" data-project="scamshield">
+                <i class="fa-solid fa-circle-info"></i> Project Details
+              </button>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: Real-Time Chat Application -->
+          <div class="glass-card project-card featured-project">
+            
+            <!-- Browser Window Chrome Bar -->
+            <div class="browser-mockup-header">
+              <div class="browser-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="browser-address-bar">
+                <i class="fa-solid fa-lock"></i>
+                <span>https://chathub.akkshay.dev/room/realtime</span>
+              </div>
+              <span class="featured-ribbon blue">⚡ Real-Time App</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-tags" style="margin-bottom: 14px;">
+                <span class="tag tag-web"><i class="fa-solid fa-comments"></i> Real-Time Web</span>
+                <span class="tag tag-tech">AJAX Streaming</span>
+                <span class="tag tag-tech">PHP & MySQL</span>
+                <span class="tag tag-tech">PHPMailer</span>
+              </div>
+
+              <h3 class="project-title">Real-Time Chat Application with Comprehensive Admin Panel</h3>
+              <p class="project-desc">
+                A full-stack, responsive messaging platform delivering instant communication without page reloads using AJAX polling. 
+                Equipped with bank-grade authentication, OTP verification, and a robust administrator surveillance dashboard.
+              </p>
+
+              <div class="project-highlights">
+                <div class="highlight-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Seamless Live Messaging:</strong> Instant message delivery, emoji reactions, and read receipts via AJAX.</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Fortified Authentication:</strong> Email OTP verification via PHPMailer, Bcrypt password hashing, and session locks.</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fa-solid fa-check-circle"></i>
+                  <span><strong>Administrator Command Panel:</strong> User management, message monitoring, account suspension, and activity audit trails.</span>
+                </div>
+              </div>
+
+              <!-- Interactive Chat Mockup Component -->
+              <div class="interactive-sandbox chat-sandbox">
+                <div class="sandbox-header">
+                  <i class="fa-solid fa-message"></i>
+                  <span>Interactive Real-Time Preview Simulation</span>
+                </div>
+                <div class="mini-chat-display" id="chat-messages-box">
+                  <div class="chat-bubble incoming">
+                    <span class="sender-name">System:</span> Welcome to the real-time hub! OTP verified successfully.
+                  </div>
+                  <div class="chat-bubble outgoing">
+                    Hey Akkshay! How does the AJAX polling engine perform?
+                  </div>
+                  <div class="chat-bubble incoming">
+                    <span class="sender-name">Akkshay Kanna:</span> Zero page reloads, lightweight payload, and sub-200ms round trips! 🚀
+                  </div>
+                </div>
+                <div id="typing-indicator" class="typing-indicator hidden">
+                  <span>Akkshay is typing</span>
+                  <span class="typing-dot">.</span><span class="typing-dot">.</span><span class="typing-dot">.</span>
+                </div>
+                <div class="sandbox-input-group">
+                  <input type="text" id="chat-sim-input" placeholder="Type a demo message...">
+                  <button id="chat-sim-send" class="btn btn-sm btn-primary sound-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="tech-stack-icons">
+                <span title="PHP"><i class="fa-brands fa-php"></i></span>
+                <span title="MySQL"><i class="fa-solid fa-database"></i></span>
+                <span title="AJAX"><i class="fa-solid fa-arrows-rotate"></i></span>
+                <span title="JavaScript"><i class="fa-brands fa-js"></i></span>
+                <span title="Email OTP"><i class="fa-solid fa-envelope-circle-check"></i></span>
+              </div>
+              <button class="btn btn-outline btn-sm modal-trigger sound-btn" data-project="chat-app">
+                <i class="fa-solid fa-circle-info"></i> Project Details
+              </button>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -556,161 +780,6 @@
             <div class="skill-desc">Placement coordinator, problem solving, adaptable team player</div>
             <div class="skill-level"><span style="width: 95%;"></span></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section projects-section">
-      <div class="section-container">
-        <div class="section-badge">
-          <i class="fa-solid fa-folder-open"></i> Portfolio Showcase
-        </div>
-        <h2 class="section-title">Featured Projects</h2>
-        <p class="section-subtitle">Real-world applications built with end-to-end architecture, secure pipelines, and practical utility.</p>
-
-        <div class="projects-grid">
-          
-          <!-- PROJECT 1: ScamShield AI -->
-          <div class="glass-card project-card featured-project">
-            <div class="project-header">
-              <div class="project-tags">
-                <span class="tag tag-ai"><i class="fa-solid fa-shield-virus"></i> AI & Cyber Safety</span>
-                <span class="tag tag-tech">Tesseract.js OCR</span>
-                <span class="tag tag-tech">PHP / MySQL</span>
-                <span class="tag tag-tech">Chart.js</span>
-              </div>
-              <span class="featured-ribbon">⭐ Flagship Project</span>
-            </div>
-
-            <div class="project-body">
-              <h3 class="project-title">ScamShield AI | Intelligent Online Scam Detection Platform</h3>
-              <p class="project-desc">
-                An intelligent web platform engineered to detect phishing URLs, fraudulent messages, suspicious job offers, 
-                and scam campaigns in real-time. Combines optical character recognition with a rule-based risk evaluation engine.
-              </p>
-
-              <div class="project-highlights">
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span><strong>Threat Detection Engine:</strong> Keyword matching, regex pattern recognition, and URL risk scoring.</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span><strong>Integrated OCR Analysis:</strong> Extracts text directly from suspicious screenshots using Tesseract.js.</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span><strong>Enterprise Security:</strong> Input sanitation, prepared SQL queries, CSRF token checks, and admin audit logs.</span>
-                </div>
-              </div>
-
-              <!-- Interactive Simulator Embedded in Card -->
-              <div class="interactive-sandbox">
-                <div class="sandbox-header">
-                  <i class="fa-solid fa-flask-vial"></i>
-                  <span>Try the ScamShield Risk Engine Live</span>
-                </div>
-                <div class="sandbox-input-group">
-                  <input type="text" id="scam-test-input" placeholder="e.g. Urgent! Click here to claim 50,000 INR prize immediately" value="URGENT: Your bank account is locked! Click http://secure-verify-alert.com/login now">
-                  <button id="scam-analyze-btn" class="btn btn-sm btn-primary sound-btn">Analyze Risk</button>
-                </div>
-                <div id="scam-result" class="sandbox-result">
-                  <div class="risk-meter-wrap">
-                    <span class="risk-label">Calculated Risk:</span>
-                    <span id="risk-score-badge" class="risk-badge high">HIGH RISK (88%)</span>
-                  </div>
-                  <p id="risk-explanation" class="risk-text">Flagged triggers: "URGENT", "bank account", suspicious unauthorized domain URL pattern.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-footer">
-              <div class="tech-stack-icons">
-                <span title="PHP"><i class="fa-brands fa-php"></i></span>
-                <span title="MySQL"><i class="fa-solid fa-database"></i></span>
-                <span title="JavaScript"><i class="fa-brands fa-js"></i></span>
-                <span title="HTML5"><i class="fa-brands fa-html5"></i></span>
-                <span title="CSS3"><i class="fa-brands fa-css3-alt"></i></span>
-              </div>
-              <button class="btn btn-outline btn-sm modal-trigger sound-btn" data-project="scamshield">
-                <i class="fa-solid fa-circle-info"></i> Project Details
-              </button>
-            </div>
-          </div>
-
-          <!-- PROJECT 2: Real-Time Chat Application -->
-          <div class="glass-card project-card featured-project">
-            <div class="project-header">
-              <div class="project-tags">
-                <span class="tag tag-web"><i class="fa-solid fa-comments"></i> Real-Time Web</span>
-                <span class="tag tag-tech">AJAX</span>
-                <span class="tag tag-tech">PHP & MySQL</span>
-                <span class="tag tag-tech">PHPMailer</span>
-              </div>
-              <span class="featured-ribbon blue">⚡ Real-Time App</span>
-            </div>
-
-            <div class="project-body">
-              <h3 class="project-title">Real-Time Chat Application with Comprehensive Admin Panel</h3>
-              <p class="project-desc">
-                A full-stack, responsive messaging platform delivering instant communication without page reloads using AJAX polling. 
-                Equipped with bank-grade authentication, OTP verification, and a robust administrator surveillance dashboard.
-              </p>
-
-              <div class="project-highlights">
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span><strong>Seamless Live Messaging:</strong> Instant message delivery, emoji reactions, and read receipts via AJAX.</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span><strong>Fortified Authentication:</strong> Email OTP verification via PHPMailer, Bcrypt password hashing, and session locks.</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span><strong>Administrator Command Panel:</strong> User management, message monitoring, account suspension, and activity audit trails.</span>
-                </div>
-              </div>
-
-              <!-- Interactive Chat Mockup Component -->
-              <div class="interactive-sandbox chat-sandbox">
-                <div class="sandbox-header">
-                  <i class="fa-solid fa-message"></i>
-                  <span>Interactive Real-Time Preview Simulation</span>
-                </div>
-                <div class="mini-chat-display" id="chat-messages-box">
-                  <div class="chat-bubble incoming">
-                    <span class="sender-name">System:</span> Welcome to the real-time hub! OTP verified successfully.
-                  </div>
-                  <div class="chat-bubble outgoing">
-                    Hey Akkshay! How does the AJAX polling engine perform?
-                  </div>
-                  <div class="chat-bubble incoming">
-                    <span class="sender-name">Akkshay Kanna:</span> Zero page reloads, lightweight payload, and sub-200ms round trips! 🚀
-                  </div>
-                </div>
-                <div class="sandbox-input-group">
-                  <input type="text" id="chat-sim-input" placeholder="Type a demo message...">
-                  <button id="chat-sim-send" class="btn btn-sm btn-primary sound-btn"><i class="fa-solid fa-paper-plane"></i></button>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-footer">
-              <div class="tech-stack-icons">
-                <span title="PHP"><i class="fa-brands fa-php"></i></span>
-                <span title="MySQL"><i class="fa-solid fa-database"></i></span>
-                <span title="AJAX"><i class="fa-solid fa-arrows-rotate"></i></span>
-                <span title="JavaScript"><i class="fa-brands fa-js"></i></span>
-                <span title="Email OTP"><i class="fa-solid fa-envelope-circle-check"></i></span>
-              </div>
-              <button class="btn btn-outline btn-sm modal-trigger sound-btn" data-project="chat-app">
-                <i class="fa-solid fa-circle-info"></i> Project Details
-              </button>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -1026,6 +1095,59 @@
     </section>
   </main>
 
+  <!-- FLOATING QUICK THEME DOCK (COOL CASUAL BOTTOM PILL) -->
+  <div class="floating-theme-dock no-print">
+    <span class="dock-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Aesthetic:</span>
+    <button class="dock-theme-btn sound-btn" data-theme="midnight" title="Obsidian Violet"><span class="theme-swatch midnight"></span></button>
+    <button class="dock-theme-btn sound-btn" data-theme="cyberpunk" title="Cyberpunk 2077"><span class="theme-swatch cyberpunk"></span></button>
+    <button class="dock-theme-btn sound-btn" data-theme="matrix" title="Emerald Matrix"><span class="theme-swatch matrix"></span></button>
+    <button class="dock-theme-btn sound-btn" data-theme="synthwave" title="Tokyo Synthwave"><span class="theme-swatch synthwave"></span></button>
+    <button class="dock-theme-btn sound-btn" data-theme="mocha" title="Warm Mocha Noir"><span class="theme-swatch mocha"></span></button>
+    <button class="dock-theme-btn sound-btn" data-theme="light" title="Frost Luxury Light"><span class="theme-swatch light"></span></button>
+  </div>
+
+  <!-- COMMAND PALETTE (CTRL+K MODAL) -->
+  <div id="cmd-palette-modal" class="cmd-palette-overlay">
+    <div class="cmd-palette-box">
+      <div class="cmd-palette-header">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="cmd-search-input" placeholder="Type a command or jump to section..." autocomplete="off">
+        <kbd class="cmd-esc-kbd">ESC</kbd>
+      </div>
+      <div class="cmd-palette-list" id="cmd-palette-list">
+        <div class="cmd-group-title">Navigation</div>
+        <div class="cmd-item" data-action="goto" data-target="#projects">
+          <i class="fa-solid fa-rocket"></i> <span>Jump to Featured Projects</span> <kbd>P</kbd>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#match">
+          <i class="fa-solid fa-bullseye"></i> <span>Check Recruiter Role Match</span> <kbd>R</kbd>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#skills">
+          <i class="fa-solid fa-code"></i> <span>View Technical Skills</span> <kbd>S</kbd>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#experience">
+          <i class="fa-solid fa-briefcase"></i> <span>Experience @ Pinnacle Systems</span> <kbd>E</kbd>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#contact">
+          <i class="fa-solid fa-paper-plane"></i> <span>Contact Akkshay Kanna</span> <kbd>C</kbd>
+        </div>
+        <div class="cmd-group-title">Actions & Tools</div>
+        <div class="cmd-item" data-action="resume">
+          <i class="fa-solid fa-file-pdf"></i> <span>Open & Print Resume (A4 Web View)</span>
+        </div>
+        <div class="cmd-item" data-action="terminal">
+          <i class="fa-solid fa-terminal"></i> <span>Launch Dev Interactive Terminal</span> <kbd>Ctrl `</kbd>
+        </div>
+        <div class="cmd-item" data-action="copy-email">
+          <i class="fa-regular fa-copy"></i> <span>Copy Email: nairmakkshaykanna006@gmail.com</span>
+        </div>
+        <div class="cmd-item" data-action="confetti">
+          <i class="fa-solid fa-cake-candles"></i> <span>Fire Confetti Cannon! 🎉</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-container">
@@ -1062,7 +1184,7 @@
 
       <div class="terminal-body" id="terminal-body">
         <div class="term-welcome">
-          <p>Welcome to <strong>Akkshay Kanna's Interactive Terminal</strong> [Version 2.0.0]</p>
+          <p>Welcome to <strong>Akkshay Kanna's Interactive Terminal</strong> [Version 2.5.0]</p>
           <p>Type <span class="term-cmd">help</span> to view available commands, or try <span class="term-cmd">skills</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">match</span>, <span class="term-cmd">hire</span>.</p>
           <p>--------------------------------------------------</p>
         </div>

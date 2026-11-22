@@ -1,7 +1,7 @@
 /**
  * Main Application Logic for Akkshay Kanna M Portfolio
- * Pure Vanilla JavaScript (ES6+) - Enhanced with Audio FX, Multi-Themes,
- * Recruiter Role Matcher, 3D Tilt, Card Spotlight & Confetti.
+ * Pure Vanilla JavaScript (ES6+) - Enhanced with 6 Aesthetic Themes,
+ * Command Palette (Ctrl+K), Preset Scam Tests, Typing Indicator, Web Audio & Confetti.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -18,16 +18,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. SYNTHESIZED UI SOUND EFFECTS (WEB AUDIO API - ZERO EXTERNAL FILES)
   // ===================================================================
   let audioCtx = null;
-  let isSoundEnabled = localStorage.getItem('akkshay_portfolio_sound') !== 'false'; // default on
+  let isSoundEnabled = localStorage.getItem('akkshay_portfolio_sound') !== 'false';
 
   const soundToggleBtn = document.getElementById('sound-toggle-btn');
 
   function initAudio() {
     if (!audioCtx) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (AudioContext) {
-        audioCtx = new AudioContext();
-      }
+      if (AudioContext) audioCtx = new AudioContext();
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume();
@@ -57,17 +55,17 @@ document.addEventListener('DOMContentLoaded', () => {
         osc.stop(now + 0.08);
       } else if (type === 'pop') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(600, now);
-        osc.frequency.exponentialRampToValueAtTime(300, now + 0.06);
+        osc.frequency.setValueAtTime(580, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.06);
         gain.gain.setValueAtTime(0.07, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
         osc.start(now);
         osc.stop(now + 0.06);
       } else if (type === 'chime') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, now); // C5
-        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
-        osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
         gain.gain.setValueAtTime(0.08, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
         osc.start(now);
@@ -116,19 +114,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Bind sound to elements with .sound-btn
-  document.querySelectorAll('.sound-btn, .btn, .nav-link, .skill-tab, .role-pill').forEach(el => {
+  document.querySelectorAll('.sound-btn, .btn, .nav-link, .skill-tab, .role-pill, .cmd-pill').forEach(el => {
     el.addEventListener('click', () => playUiSound('pop'));
   });
 
   // ===================================================================
-  // 3. MULTI-THEME SELECTOR (5 CURATED AESTHETICS)
+  // 3. MULTI-THEME SELECTOR (6 CURATED AESTHETICS + DOCK)
   // ===================================================================
   const themeMenuBtn = document.getElementById('theme-menu-btn');
   const themeDropdown = document.getElementById('theme-dropdown');
   const themeOptions = document.querySelectorAll('.theme-opt');
+  const dockThemeButtons = document.querySelectorAll('.dock-theme-btn');
   const htmlRoot = document.documentElement;
 
-  // Retrieve saved theme or default to midnight
   const savedTheme = localStorage.getItem('akkshay_portfolio_theme') || 'midnight';
   applyTheme(savedTheme);
 
@@ -141,6 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
         opt.classList.add('active');
       } else {
         opt.classList.remove('active');
+      }
+    });
+
+    dockThemeButtons.forEach(btn => {
+      if (btn.getAttribute('data-theme') === themeName) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
       }
     });
   }
@@ -171,8 +177,108 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  dockThemeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-theme');
+      applyTheme(selected);
+      playUiSound('chime');
+      showToast(`Aesthetic style updated ✨`);
+    });
+  });
+
   // ===================================================================
-  // 4. READING SCROLL PROGRESS BAR
+  // 4. COMMAND PALETTE (CTRL+K / CMD+K SPOTLIGHT SEARCH)
+  // ===================================================================
+  const cmdPaletteModal = document.getElementById('cmd-palette-modal');
+  const cmdPaletteBtn = document.getElementById('cmd-palette-btn');
+  const cmdSearchInput = document.getElementById('cmd-search-input');
+  const cmdItems = document.querySelectorAll('.cmd-item');
+
+  function openCmdPalette() {
+    if (!cmdPaletteModal) return;
+    cmdPaletteModal.classList.add('open');
+    if (cmdSearchInput) {
+      cmdSearchInput.value = '';
+      setTimeout(() => cmdSearchInput.focus(), 100);
+    }
+    filterCmdItems('');
+    playUiSound('chime');
+  }
+
+  function closeCmdPalette() {
+    if (!cmdPaletteModal) return;
+    cmdPaletteModal.classList.remove('open');
+  }
+
+  if (cmdPaletteBtn) {
+    cmdPaletteBtn.addEventListener('click', openCmdPalette);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdPaletteModal && cmdPaletteModal.classList.contains('open')) {
+        closeCmdPalette();
+      } else {
+        openCmdPalette();
+      }
+    } else if (e.key === 'Escape' && cmdPaletteModal && cmdPaletteModal.classList.contains('open')) {
+      closeCmdPalette();
+    }
+  });
+
+  if (cmdPaletteModal) {
+    cmdPaletteModal.addEventListener('click', (e) => {
+      if (e.target === cmdPaletteModal) closeCmdPalette();
+    });
+  }
+
+  function filterCmdItems(query) {
+    const q = query.toLowerCase().trim();
+    cmdItems.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      if (!q || text.includes(q)) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  if (cmdSearchInput) {
+    cmdSearchInput.addEventListener('input', (e) => {
+      filterCmdItems(e.target.value);
+    });
+  }
+
+  cmdItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const action = item.getAttribute('data-action');
+      const target = item.getAttribute('data-target');
+
+      closeCmdPalette();
+
+      if (action === 'goto' && target) {
+        const sec = document.querySelector(target);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'resume') {
+        window.open('resume.html', '_blank');
+      } else if (action === 'terminal') {
+        const termBtn = document.getElementById('terminal-toggle-btn');
+        if (termBtn) termBtn.click();
+      } else if (action === 'copy-email') {
+        navigator.clipboard.writeText('nairmakkshaykanna006@gmail.com');
+        showToast('Copied email to clipboard!');
+        playUiSound('success');
+      } else if (action === 'confetti') {
+        launchConfetti();
+        playUiSound('success');
+      }
+    });
+  });
+
+  // ===================================================================
+  // 5. READING SCROLL PROGRESS BAR
   // ===================================================================
   const progressBar = document.getElementById('scroll-progress');
   window.addEventListener('scroll', () => {
@@ -184,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 5. INTERACTIVE MOUSE SPOTLIGHT ON CARDS
+  // 6. INTERACTIVE MOUSE SPOTLIGHT ON CARDS
   // ===================================================================
   const glassCards = document.querySelectorAll('.glass-card');
   glassCards.forEach(card => {
@@ -198,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 6. 3D TILT EFFECT FOR PROFILE CARD
+  // 7. 3D TILT EFFECT FOR PROFILE CARD
   // ===================================================================
   const tiltCard = document.getElementById('profile-card');
   if (tiltCard && window.innerWidth > 768) {
@@ -217,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 7. MOBILE MENU TOGGLE
+  // 8. MOBILE MENU TOGGLE
   // ===================================================================
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.getElementById('nav-links');
@@ -241,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 8. TYPEWRITER EFFECT
+  // 9. TYPEWRITER EFFECT
   // ===================================================================
   const typewriterElement = document.getElementById('typewriter');
   const roles = [
@@ -285,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
   typeEffect();
 
   // ===================================================================
-  // 9. RECRUITER ROLE MATCH INTERACTIVE WIDGET
+  // 10. RECRUITER ROLE MATCH INTERACTIVE WIDGET
   // ===================================================================
   const rolePills = document.querySelectorAll('.role-pill');
   const matchPercent = document.getElementById('match-percent');
@@ -339,7 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 10. SKILLS FILTERING TABS
+  // 11. SKILLS FILTERING TABS
   // ===================================================================
   const skillTabs = document.querySelectorAll('.skill-tab');
   const skillCards = document.querySelectorAll('.skill-card');
@@ -363,12 +469,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 11. SCAMSHIELD AI INTERACTIVE RISK ENGINE SIMULATOR
+  // 12. SCAMSHIELD AI INTERACTIVE RISK ENGINE & 1-CLICK PRESETS
   // ===================================================================
   const scamInput = document.getElementById('scam-test-input');
   const scamBtn = document.getElementById('scam-analyze-btn');
   const riskBadge = document.getElementById('risk-score-badge');
   const riskExplanation = document.getElementById('risk-explanation');
+  const presetButtons = document.querySelectorAll('.preset-btn');
+
+  const PRESETS = {
+    phish: "URGENT: Your bank account is locked! Click http://secure-verify-alert.com/login now to prevent permanent suspension",
+    job: "Congratulations! You have been selected for Amazon Work From Home. Daily salary 5000 INR. Send registration fee to activate account immediately.",
+    safe: "Hi Akkshay, please review the latest front-end pull request on GitHub when you get a moment. Looking forward to our sprint sync."
+  };
+
+  presetButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const presetKey = btn.getAttribute('data-preset');
+      if (PRESETS[presetKey] && scamInput) {
+        scamInput.value = PRESETS[presetKey];
+        scamBtn.click();
+      }
+    });
+  });
 
   function evaluateScamRisk(text) {
     if (!text || text.trim() === '') {
@@ -380,8 +503,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const triggers = [];
 
     const urgentWords = ['urgent', 'immediately', 'alert', 'action required', 'warning', 'locked', 'suspended', 'limited time'];
-    const financialWords = ['bank account', 'credit card', 'lottery', 'prize', 'inr', 'cash prize', '50,000', 'claim now', 'refund', 'crypto'];
-    const credentialWords = ['password', 'otp', 'pin', 'verify now', 'click here', 'login now', 'credentials'];
+    const financialWords = ['bank account', 'credit card', 'lottery', 'prize', 'inr', 'cash prize', '5000', 'salary', 'fee', 'claim now', 'refund', 'crypto'];
+    const credentialWords = ['password', 'otp', 'pin', 'verify now', 'click here', 'login now', 'credentials', 'registration fee'];
     const urlPattern = /(https?:\/\/[^\s]+|bit\.ly|tinyurl|secure-verify|claim-prize|\.xyz|\.top)/i;
 
     urgentWords.forEach(w => {
@@ -394,14 +517,14 @@ document.addEventListener('DOMContentLoaded', () => {
     financialWords.forEach(w => {
       if (lower.includes(w)) {
         score += 20;
-        triggers.push(`Financial/reward trigger "${w}"`);
+        triggers.push(`Financial/reward cue "${w}"`);
       }
     });
 
     credentialWords.forEach(w => {
       if (lower.includes(w)) {
         score += 25;
-        triggers.push(`Credential/Action trigger "${w}"`);
+        triggers.push(`Credential/fee request "${w}"`);
       }
     });
 
@@ -451,11 +574,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 12. REAL-TIME CHAT SIMULATOR
+  // 13. REAL-TIME CHAT SIMULATOR WITH TYPING INDICATOR
   // ===================================================================
   const chatInput = document.getElementById('chat-sim-input');
   const chatSendBtn = document.getElementById('chat-sim-send');
   const chatBox = document.getElementById('chat-messages-box');
+  const typingIndicator = document.getElementById('typing-indicator');
 
   const botResponses = [
     "Messages are processed with protected SQL queries and instant AJAX synchronization!",
@@ -489,12 +613,15 @@ document.addEventListener('DOMContentLoaded', () => {
     chatInput.value = '';
     playUiSound('pop');
 
+    if (typingIndicator) typingIndicator.classList.remove('hidden');
+
     setTimeout(() => {
+      if (typingIndicator) typingIndicator.classList.add('hidden');
       const reply = botResponses[botIndex % botResponses.length];
       botIndex++;
       appendChatMessage(reply, false);
       playUiSound('blip');
-    }, 600);
+    }, 700);
   }
 
   if (chatSendBtn && chatInput) {
@@ -505,7 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 13. PROJECT DETAILS MODAL
+  // 14. PROJECT DETAILS MODAL
   // ===================================================================
   const modal = document.getElementById('project-modal');
   const modalClose = document.getElementById('modal-close');
@@ -595,7 +722,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 14. COPY TO CLIPBOARD & TOAST
+  // 15. COPY TO CLIPBOARD & TOAST
   // ===================================================================
   const copyButtons = document.querySelectorAll('.copy-btn');
   const toast = document.getElementById('toast');
@@ -628,7 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 15. CONTACT FORM SUBMISSION
+  // 16. CONTACT FORM SUBMISSION
   // ===================================================================
   const contactForm = document.getElementById('portfolio-contact-form');
   if (contactForm) {
@@ -652,7 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 16. ACTIVE NAV LINK ON SCROLL
+  // 17. ACTIVE NAV LINK ON SCROLL
   // ===================================================================
   const sections = document.querySelectorAll('section[id]');
   const navItems = document.querySelectorAll('.nav-links .nav-link');
@@ -677,7 +804,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 17. PURE VANILLA CANVAS CONFETTI EFFECT
+  // 18. PURE VANILLA CANVAS CONFETTI EFFECT
   // ===================================================================
   const confettiCanvas = document.getElementById('confetti-canvas');
   let confettiCtx = null;
@@ -727,7 +854,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const p = confettiPieces[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.35; // gravity
+      p.vy += 0.35;
       p.rotation += p.rotationSpeed;
       p.opacity -= 0.012;
 
