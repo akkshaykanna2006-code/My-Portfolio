@@ -48,76 +48,73 @@
   <!-- Classy Executive Navbar -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
+
+      <!-- Brand / Logo -->
       <a href="#hero" class="nav-brand sound-btn">
         <span class="brand-monogram">AK</span>
-        <span class="brand-name">AKKSHAY KANNA</span>
+        <div class="brand-text-wrap">
+          <span class="brand-name">Akkshay Kanna M</span>
+          <span class="brand-role">Front-End Developer &bull; AI &amp; Data Science</span>
+        </div>
       </a>
 
+      <!-- Centre Nav Links -->
       <nav class="nav-links" id="nav-links">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#match" class="nav-link">Role Fit</a>
-        <a href="#projects" class="nav-link">Selected Works</a>
-        <a href="#skills" class="nav-link">Expertise</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#education" class="nav-link">Education</a>
+        <a href="#about"        class="nav-link">About</a>
+        <a href="#projects"     class="nav-link">Works</a>
+        <a href="#skills"       class="nav-link">Skills</a>
+        <a href="#experience"   class="nav-link">Experience</a>
+        <a href="#education"    class="nav-link">Education</a>
         <a href="#achievements" class="nav-link">Accolades</a>
-        <a href="#contact" class="nav-link contact-pill sound-btn confetti-trigger">Let's Connect</a>
       </nav>
 
+      <!-- Right Action Cluster -->
       <div class="nav-actions">
-        <!-- Quick Search Pill -->
         <button id="cmd-palette-btn" class="cmd-pill sound-btn" title="Command Palette (Ctrl + K)">
           <i class="fa-solid fa-magnifying-glass"></i>
           <span>Search</span>
           <kbd>Ctrl K</kbd>
         </button>
 
-        <!-- Sound FX Button -->
-        <button id="sound-toggle-btn" class="icon-btn sound-btn" title="Toggle UI Sound Effects" aria-label="Toggle Sound Effects">
-          <i class="fa-solid fa-volume-high"></i>
-        </button>
-
-        <!-- Classy Theme Palette Switcher -->
         <div class="theme-picker-wrapper">
-          <button id="theme-menu-btn" class="icon-btn sound-btn" title="Select Classy Aesthetic" aria-label="Select Theme">
-            <i class="fa-solid fa-palette"></i>
+          <button id="theme-menu-btn" class="icon-btn sound-btn" title="Switch Theme" aria-label="Select Theme">
+            <i class="fa-solid fa-circle-half-stroke"></i>
           </button>
-          
           <div id="theme-dropdown" class="theme-dropdown">
             <div class="theme-dropdown-header">Classy Aesthetics</div>
             <button class="theme-opt active" data-theme="champagne">
-              <span class="theme-swatch champagne"></span>
-              <span>Champagne Noir</span>
+              <span class="theme-swatch champagne"></span><span>Champagne Noir</span>
             </button>
             <button class="theme-opt" data-theme="platinum">
-              <span class="theme-swatch platinum"></span>
-              <span>Onyx & Platinum</span>
+              <span class="theme-swatch platinum"></span><span>Onyx &amp; Platinum</span>
             </button>
             <button class="theme-opt" data-theme="tuxedo">
-              <span class="theme-swatch tuxedo"></span>
-              <span>Midnight Tuxedo</span>
+              <span class="theme-swatch tuxedo"></span><span>Midnight Tuxedo</span>
             </button>
             <button class="theme-opt" data-theme="emerald">
-              <span class="theme-swatch emerald"></span>
-              <span>Imperial Emerald</span>
+              <span class="theme-swatch emerald"></span><span>Imperial Emerald</span>
             </button>
             <button class="theme-opt" data-theme="ivory">
-              <span class="theme-swatch ivory"></span>
-              <span>Ivory & Linen</span>
+              <span class="theme-swatch ivory"></span><span>Ivory &amp; Linen</span>
             </button>
           </div>
         </div>
 
-        <!-- Terminal Trigger -->
-        <button id="terminal-toggle-btn" class="icon-btn sound-btn" title="Open Interactive Dev Shell (Ctrl + `)" aria-label="Open Terminal">
+        <button id="sound-toggle-btn" class="icon-btn sound-btn" title="Toggle Sound" aria-label="Toggle Sound">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <button id="terminal-toggle-btn" class="icon-btn sound-btn" title="Dev Terminal (Ctrl + `)" aria-label="Open Terminal">
           <i class="fa-solid fa-terminal"></i>
         </button>
 
-        <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" class="icon-btn mobile-only sound-btn" title="Toggle Navigation Menu" aria-label="Open Menu">
+        <a href="#contact" class="nav-cta sound-btn confetti-trigger">Let&apos;s Connect</a>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-only sound-btn" aria-label="Open Menu">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
+
     </div>
   </header>
 

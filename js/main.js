@@ -278,14 +278,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 5. READING SCROLL PROGRESS BAR
+  // 5. READING SCROLL PROGRESS BAR + NAVBAR SCROLLED STATE
   // ===================================================================
   const progressBar = document.getElementById('scroll-progress');
+  const navbarEl = document.getElementById('navbar');
+
   window.addEventListener('scroll', () => {
     const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
     if (totalHeight > 0 && progressBar) {
       const progress = (window.scrollY / totalHeight) * 100;
       progressBar.style.width = `${progress}%`;
+    }
+    // Add scrolled class to navbar for elevated glass effect
+    if (navbarEl) {
+      if (window.scrollY > 60) {
+        navbarEl.classList.add('scrolled');
+      } else {
+        navbarEl.classList.remove('scrolled');
+      }
     }
   });
 
