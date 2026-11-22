@@ -10,12 +10,12 @@
 
 /* 1. Champagne Noir (Signature Classy - Color Matched to Portrait) */
 :root, [data-theme="champagne"] {
-  --bg-primary: #050608;
-  --bg-secondary: #0a0d14;
-  --bg-card: rgba(14, 17, 24, 0.72);
-  --bg-card-hover: rgba(20, 25, 36, 0.88);
-  --border-color: rgba(212, 175, 55, 0.15);
-  --border-color-hover: rgba(212, 175, 55, 0.45);
+  --bg-primary: #000000;          /* Pure Studio Black matching portrait */
+  --bg-secondary: #08080a;        /* Deep Obsidian Secondary */
+  --bg-card: rgba(12, 12, 16, 0.78);
+  --bg-card-hover: rgba(20, 20, 28, 0.92);
+  --border-color: rgba(212, 175, 55, 0.16);
+  --border-color-hover: rgba(212, 175, 55, 0.5);
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
@@ -28,12 +28,13 @@
 
   --gradient-gold: linear-gradient(135deg, #d4af37 0%, #c5a880 50%, #fef3c7 100%);
   --gradient-gold-dark: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(197, 168, 128, 0.08) 100%);
-  --gradient-text-gold: linear-gradient(135deg, #ffffff 0%, #f3e5ab 50%, #c5a880 100%);
-  --ambient-glow: rgba(212, 175, 55, 0.12);
+  --gradient-text-gold: linear-gradient(135deg, #ffffff 0%, #fef3c7 40%, #c5a880 80%, #d4af37 100%);
+  --ambient-glow: rgba(212, 175, 55, 0.14);
 
   --font-serif: 'Cinzel', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Syne', system-ui, sans-serif;
 
   --shadow-sm: 0 4px 8px -2px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.65);
@@ -742,9 +743,22 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 120px 0 60px 0;
+  padding: 120px 0 80px 0;
   position: relative;
-  background: var(--bg-primary);
+  background: #000000;
+  overflow: hidden;
+}
+
+/* Subtle radial light from portrait side */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 55%;
+  height: 100%;
+  background: radial-gradient(ellipse at 80% 40%, rgba(212, 175, 55, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .hero-container {
@@ -776,13 +790,46 @@ main {
   background: var(--accent-gold);
 }
 
+.tagline-diamond,
+.badge-diamond {
+  color: var(--accent-gold);
+  font-size: 0.65em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
 .hero-title {
-  font-size: 3.8rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-  margin-bottom: 16px;
+  font-size: clamp(2rem, 4.5vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.08;
+  margin-bottom: 20px;
   color: #ffffff;
+  font-family: var(--font-serif);
+}
+
+/* ── GUARANTEED SINGLE-LINE NAME ── */
+.hero-name-single {
+  display: inline-block;
+  white-space: nowrap !important;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.9rem, 4.2vw, 3.9rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #ffffff 0%, #fef3c7 35%, #d4af37 65%, #c5a880 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+  text-shadow: none;
+}
+
+[data-theme="ivory"] .hero-name-single {
+  background: linear-gradient(135deg, #1a1a1a 0%, #3d2e00 50%, #7a5c00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 [data-theme="ivory"] .hero-title {
@@ -925,13 +972,13 @@ main {
 
 .portrait-halo {
   position: absolute;
-  top: 10%;
-  left: 10%;
-  width: 80%;
-  height: 80%;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
-  filter: blur(60px);
-  -webkit-filter: blur(60px);
+  top: 5%;
+  left: -5%;
+  width: 110%;
+  height: 90%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(212, 175, 55, 0.18) 0%, rgba(197, 168, 128, 0.06) 50%, transparent 75%);
+  filter: blur(50px);
+  -webkit-filter: blur(50px);
   z-index: 1;
   pointer-events: none;
 }
@@ -939,11 +986,24 @@ main {
 .portrait-frame {
   position: relative;
   z-index: 2;
-  border-radius: 24px;
+  border-radius: 2px;
   overflow: hidden;
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  box-shadow: var(--shadow-lg), 0 0 40px rgba(0, 0, 0, 0.8);
+  border: none;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.18), 0 40px 80px rgba(0, 0, 0, 0.9);
   background: #000000;
+}
+
+/* Subtle left-side gold hairline */
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 2px;
+  height: 84%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(212, 175, 55, 0.6) 30%, rgba(212, 175, 55, 0.6) 70%, transparent 100%);
+  z-index: 10;
+  pointer-events: none;
 }
 
 .portrait-image {
@@ -964,8 +1024,8 @@ main {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 25%;
-  background: linear-gradient(to bottom, transparent 0%, rgba(5, 6, 8, 0.95) 100%);
+  height: 30%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 1) 100%);
   pointer-events: none;
 }
 
@@ -2053,59 +2113,6 @@ main {
 }
 
 /* --------------------------------------------------
-   FLOATING CLASSY THEME SWITCHER DOCK
-   -------------------------------------------------- */
-.floating-theme-dock {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  padding: 8px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  z-index: 900;
-}
-
-.dock-label {
-  font-family: var(--font-serif);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  color: var(--accent-gold);
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dock-theme-btn {
-  background: none;
-  border: 2px solid transparent;
-  padding: 2px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition-fast);
-}
-
-.dock-theme-btn:hover {
-  transform: scale(1.2);
-}
-
-.dock-theme-btn.active {
-  border-color: var(--accent-gold);
-  transform: scale(1.15);
-}
-
-/* --------------------------------------------------
    COMMAND PALETTE SPOTLIGHT MODAL (CTRL+K)
    -------------------------------------------------- */
 .cmd-palette-overlay {
@@ -2571,7 +2578,7 @@ main {
   }
 
   .hero-title {
-    font-size: 2.7rem;
+    font-size: clamp(1.5rem, 6vw, 2.6rem);
   }
 
   .hero-metrics-ribbon {
@@ -2590,11 +2597,5 @@ main {
 
   .form-grid-2 {
     grid-template-columns: 1fr;
-  }
-
-  .floating-theme-dock {
-    bottom: 12px;
-    padding: 6px 14px;
-    gap: 8px;
   }
 }
