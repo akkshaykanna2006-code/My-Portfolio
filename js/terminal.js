@@ -1,6 +1,6 @@
 /**
  * Interactive Developer Shell (Akkshay CLI)
- * Pure Vanilla JavaScript
+ * Pure Vanilla JavaScript - Version 2.0.0
  */
 
 (function () {
@@ -53,26 +53,28 @@
 <div class="cmd-response">
   <p><span class="term-accent">Available Commands:</span></p>
   <ul style="list-style: none; padding-left: 8px; line-height: 1.7;">
-    <li><span class="term-cmd">about</span>       - Brief overview about Akkshay Kanna M</li>
-    <li><span class="term-cmd">skills</span>      - Technical toolbelt & programming languages</li>
-    <li><span class="term-cmd">projects</span>    - Featured applications (ScamShield AI & Chat)</li>
-    <li><span class="term-cmd">experience</span>  - Internship at Pinnacle Systems</li>
-    <li><span class="term-cmd">education</span>   - MCA (AI & DS) & BCA details</li>
+    <li><span class="term-cmd">about</span>        - Summary of Akkshay Kanna M</li>
+    <li><span class="term-cmd">skills</span>       - Technical toolbelt & languages</li>
+    <li><span class="term-cmd">projects</span>     - ScamShield AI & Real-Time Chat App</li>
+    <li><span class="term-cmd">experience</span>   - Pinnacle Systems internship</li>
+    <li><span class="term-cmd">education</span>    - MCA (AI & DS) & BCA details</li>
+    <li><span class="term-cmd">match</span>        - Recruiter role capability matches</li>
     <li><span class="term-cmd">achievements</span> - Leadership, certifications & sports awards</li>
-    <li><span class="term-cmd">contact</span>     - Email, LinkedIn & phone number</li>
-    <li><span class="term-cmd">hire</span>        - Direct jump to contact and hire me!</li>
-    <li><span class="term-cmd">theme</span>       - Toggle between Dark and Light mode</li>
-    <li><span class="term-cmd">matrix</span>      - Run the digital rain matrix easter egg</li>
-    <li><span class="term-cmd">clear</span>       - Clear the terminal screen</li>
+    <li><span class="term-cmd">contact</span>      - Email, LinkedIn & phone number</li>
+    <li><span class="term-cmd">theme [name]</span> - Switch theme: midnight | cyberpunk | matrix | synthwave | light</li>
+    <li><span class="term-cmd">sound</span>        - Toggle UI audio effects</li>
+    <li><span class="term-cmd">hire</span>         - Direct jump to contact and hire me!</li>
+    <li><span class="term-cmd">matrix</span>       - Run matrix easter egg</li>
+    <li><span class="term-cmd">clear</span>        - Clear terminal screen</li>
   </ul>
 </div>`,
 
-    whoami: () => `visitor@portfolio - Welcome, recruiter or fellow engineer!`,
+    whoami: () => `visitor@portfolio - Welcome! Recruiter or fellow engineer.`,
 
     about: () => `
 <div class="cmd-response">
   <p><strong>Akkshay Kanna M</strong></p>
-  <p>MCA Student specializing in <em>Artificial Intelligence & Data Science</em> at Amrita Vishwa Vidyapeetham (Kochi).</p>
+  <p>MCA Student in <em>Artificial Intelligence & Data Science</em> at Amrita Vishwa Vidyapeetham (Kochi).</p>
   <p>BCA Graduate from Kongu Arts and Science College (70%).</p>
   <p>Front-End Development Intern alumni at Pinnacle Systems.</p>
   <p>Passionate about building full-stack applications, real-time communication systems, and cyber scam detection tools.</p>
@@ -85,6 +87,15 @@
   <p><span class="term-accent">Database & Tools:</span> MySQL, Relational SQL, VS Code, XAMPP, Git</p>
   <p><span class="term-accent">AI & Data:</span> AI fundamentals, Data Science, Machine Learning, Tesseract.js OCR</p>
   <p><span class="term-accent">CS Core:</span> OOP, DBMS, DSA, Operating Systems, Networks, App Security</p>
+</div>`,
+
+    match: () => `
+<div class="cmd-response">
+  <p>🎯 <span class="term-accent">Role Compatibility:</span></p>
+  <p>• <strong>Front-End Developer:</strong> 98% Match (Pinnacle Systems, HTML/CSS/JS, React fundamentals)</p>
+  <p>• <strong>Full-Stack Developer:</strong> 96% Match (Real-time chat, AJAX, PHP/MySQL, Auth)</p>
+  <p>• <strong>AI & Python Developer:</strong> 94% Match (MCA AI & Data Science, ScamShield OCR, Springboard)</p>
+  <p>• <strong>Graduate Software Engineer:</strong> 100% Match (OOP, DSA, DBMS, Placement Coordinator)</p>
 </div>`,
 
     projects: () => `
@@ -142,15 +153,33 @@
       return `<p style="color: #34d399;">Awesome! Scrolling down to the contact section so we can connect right away! 🚀</p>`;
     },
 
-    theme: () => {
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) themeBtn.click();
-      const current = document.documentElement.getAttribute('data-theme');
-      return `Switched theme to: <strong>${current}</strong>`;
+    sound: () => {
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      if (soundBtn) soundBtn.click();
+      return `<p>Toggled UI sound effects.</p>`;
+    },
+
+    theme: (args) => {
+      const valid = ['midnight', 'cyberpunk', 'matrix', 'synthwave', 'light'];
+      const target = args && args[0] ? args[0].toLowerCase() : null;
+
+      if (target && valid.includes(target)) {
+        document.documentElement.setAttribute('data-theme', target);
+        localStorage.setItem('akkshay_portfolio_theme', target);
+        return `Aesthetic changed to: <strong>${target}</strong> ✨`;
+      } else {
+        const current = document.documentElement.getAttribute('data-theme') || 'midnight';
+        const next = valid[(valid.indexOf(current) + 1) % valid.length];
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('akkshay_portfolio_theme', next);
+        return `Switched aesthetic to: <strong>${next}</strong>. (Available: ${valid.join(', ')})`;
+      }
     },
 
     matrix: () => {
-      return `<p style="color: #22c55e; font-family: monospace;">Wake up, Neo... Follow the white rabbit. 🐇<br>[System: Online | AI Core: Active | Full-Stack Ready]</p>`;
+      document.documentElement.setAttribute('data-theme', 'matrix');
+      localStorage.setItem('akkshay_portfolio_theme', 'matrix');
+      return `<p style="color: #22c55e; font-family: monospace;">Wake up, Neo... Follow the white rabbit. 🐇<br>[System: Matrix Theme Activated | AI Core: Active | Full-Stack Ready]</p>`;
     },
 
     clear: () => {
