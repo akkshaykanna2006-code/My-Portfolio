@@ -394,6 +394,8 @@ strong {
 
 /* Connect CTA button */
 .nav-cta {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   padding: 8px 20px;
@@ -410,6 +412,28 @@ strong {
   box-shadow: 0 2px 14px rgba(212, 175, 55, 0.3);
   transition: all var(--transition-fast);
   white-space: nowrap;
+}
+
+.nav-cta::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-cta:hover::after {
+  left: 130%;
 }
 
 .nav-cta:hover {
@@ -452,16 +476,41 @@ strong {
 }
 
 .btn-luxury {
+  position: relative;
+  overflow: hidden;
   background: var(--gradient-gold);
   color: #050608;
   box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
   font-weight: 700;
+  transition: all var(--transition-normal);
+}
+
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luxury:hover::after {
+  left: 130%;
 }
 
 .btn-luxury:hover {
-  filter: brightness(1.1);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.55);
 }
 
 .btn-translucent {
@@ -681,11 +730,23 @@ main {
 
 .tagline-diamond,
 .badge-diamond {
-  color: var(--accent-gold);
+  color: var(--accent-gold-bright);
   font-size: 0.65em;
   line-height: 1;
   display: inline-flex;
   align-items: center;
+  animation: diamondGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes diamondGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.3));
+  }
+  50% {
+    transform: scale(1.22);
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.9));
+  }
 }
 
 .hero-title {
@@ -698,7 +759,7 @@ main {
   font-family: var(--font-serif);
 }
 
-/* ── GUARANTEED SINGLE-LINE NAME ── */
+/* ── GUARANTEED SINGLE-LINE NAME WITH GOLD SHIMMER ── */
 .hero-name-single {
   display: inline-block;
   white-space: nowrap !important;
@@ -706,12 +767,21 @@ main {
   font-size: clamp(1.9rem, 4.2vw, 3.9rem);
   font-weight: 900;
   letter-spacing: 0.1em;
-  background: linear-gradient(135deg, #ffffff 0%, #fef3c7 35%, #d4af37 65%, #c5a880 100%);
+  background: linear-gradient(120deg, #ffffff 0%, #fef3c7 20%, #d4af37 40%, #ffffff 60%, #c5a880 80%, #ffffff 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1.1;
   text-shadow: none;
+  animation: goldShimmer 8s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .hero-subtitle-wrap {
@@ -846,6 +916,9 @@ main {
   position: relative;
   width: 100%;
   max-width: 440px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .portrait-halo {
@@ -854,21 +927,55 @@ main {
   left: -5%;
   width: 110%;
   height: 90%;
-  background: radial-gradient(ellipse at 50% 60%, rgba(212, 175, 55, 0.18) 0%, rgba(197, 168, 128, 0.06) 50%, transparent 75%);
-  filter: blur(50px);
-  -webkit-filter: blur(50px);
+  background: radial-gradient(ellipse at 50% 60%, rgba(212, 175, 55, 0.24) 0%, rgba(197, 168, 128, 0.08) 50%, transparent 75%);
+  filter: blur(52px);
+  -webkit-filter: blur(52px);
   z-index: 1;
   pointer-events: none;
+  animation: haloBreathe 6s ease-in-out infinite;
+}
+
+@keyframes haloBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08) translateY(-4px);
+    opacity: 1;
+    filter: blur(62px);
+  }
 }
 
 .portrait-frame {
   position: relative;
   z-index: 2;
-  border-radius: 2px;
+  border-radius: 4px;
   overflow: hidden;
-  border: none;
-  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.18), 0 40px 80px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.12), 0 35px 80px rgba(0, 0, 0, 0.95);
   background: #000000;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portrait-frame:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 45px 95px rgba(0, 0, 0, 1), 0 0 45px rgba(212, 175, 55, 0.18);
+}
+
+/* Dynamic Interactive Glare Overlay on Portrait */
+.portrait-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--portrait-glare-x, 50%) var(--portrait-glare-y, 50%), rgba(254, 243, 199, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.portrait-frame:hover .portrait-glare {
+  opacity: 1;
 }
 
 /* Subtle left-side gold hairline */
@@ -879,7 +986,7 @@ main {
   left: 0;
   width: 2px;
   height: 84%;
-  background: linear-gradient(to bottom, transparent 0%, rgba(212, 175, 55, 0.6) 30%, rgba(212, 175, 55, 0.6) 70%, transparent 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(212, 175, 55, 0.8) 30%, rgba(212, 175, 55, 0.8) 70%, transparent 100%);
   z-index: 10;
   pointer-events: none;
 }
@@ -890,11 +997,11 @@ main {
   max-height: 580px;
   object-fit: cover;
   display: block;
-  transition: transform var(--transition-normal);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .portrait-frame:hover .portrait-image {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .portrait-vignette-bottom {
@@ -907,20 +1014,33 @@ main {
   pointer-events: none;
 }
 
-/* Floating Badges on Portrait */
+/* Floating Badges on Portrait with Levitation */
 .portrait-badge {
   position: absolute;
   z-index: 4;
-  background: rgba(14, 17, 24, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-color);
+  background: rgba(14, 14, 18, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
   border-radius: var(--radius-md);
   padding: 12px 18px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+  animation: badgeFloat 5.5s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.portrait-badge:hover {
+  border-color: var(--accent-gold-bright);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 .badge-top-right {
@@ -2367,6 +2487,194 @@ main {
 
 .toast-icon {
   color: var(--accent-gold);
+}
+
+/* ===================================================================
+   BESPOKE CLASSY ANIMATION SUITE (HAUTE HORLOGERIE & EDITORIAL LUXURY)
+   =================================================================== */
+
+/* ── 1. Scroll-Triggered Reveal Animations ── */
+.classy-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(5px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.classy-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger Delays for Grid Children */
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.16s; }
+.stagger-3 { transition-delay: 0.24s; }
+.stagger-4 { transition-delay: 0.32s; }
+.stagger-5 { transition-delay: 0.40s; }
+.stagger-6 { transition-delay: 0.48s; }
+
+/* ── 2. Interactive 3D Perspective Tilt ── */
+.interactive-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform;
+}
+
+/* ── 3. Bento & Glass Card Hover Elevation with Light Catch ── */
+.bento-item, .glass-card, .education-card, .distinction-card, .timeline-entry-card {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-item:hover, .glass-card:hover, .education-card:hover, .distinction-card:hover {
+  transform: translateY(-6px) scale(1.006);
+  border-color: rgba(212, 175, 55, 0.48);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.95), 0 0 35px rgba(212, 175, 55, 0.16);
+}
+
+.bento-item:hover .skill-icon {
+  transform: translateY(-4px) scale(1.12);
+  color: var(--accent-gold-bright);
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.55));
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-item .skill-icon {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-item:hover .skill-level-tag {
+  border-color: var(--accent-gold-bright);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--text-primary);
+  transition: all 0.35s ease;
+}
+
+/* ── 4. Metric Digits Alive Counter ── */
+.metric-digit {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 800;
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff 0%, #fef3c7 40%, #d4af37 80%, #c5a880 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.metric-block:hover .metric-digit {
+  transform: scale(1.14);
+}
+
+/* ── 5. Timeline Beacon & Laser Flow ── */
+.timeline-entry-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-entry-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--accent-gold-bright) 0%, transparent 100%);
+  opacity: 0.6;
+}
+
+.company-crest {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.timeline-entry-card:hover .company-crest {
+  transform: scale(1.08) rotate(2deg);
+  border-color: var(--accent-gold-bright);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+}
+
+/* ── 6. ScamShield Radar Scan Animation ── */
+.radar-scanning-wave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  margin-top: -70px;
+  margin-left: -70px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  pointer-events: none;
+  animation: radarWavePulse 1.8s ease-out infinite;
+}
+
+@keyframes radarWavePulse {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+/* ── 7. Chat Hub Bubble Dynamic Entrance ── */
+.chat-msg-animated {
+  animation: chatBubblePop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes chatBubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── 8. Liquid Gold Ripple Wave on Click ── */
+.luxury-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.65) 0%, rgba(212, 175, 55, 0.28) 45%, transparent 75%);
+  transform: scale(0);
+  animation: luxuryRippleAnimation 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  z-index: 99;
+}
+
+@keyframes luxuryRippleAnimation {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* ── 9. Monogram Levitation on Hover ── */
+.brand-monogram {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.nav-brand:hover .brand-monogram {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.55);
 }
 
 /* --------------------------------------------------

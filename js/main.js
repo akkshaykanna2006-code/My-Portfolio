@@ -240,10 +240,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 6. CARD MOUSE SPOTLIGHT (SUBTLE GOLD TINT)
+  // 6. 3D INTERACTIVE TILT & DYNAMIC LIGHT SPOTLIGHT
   // ===================================================================
-  const glassCards = document.querySelectorAll('.glass-card');
-  glassCards.forEach(card => {
+  const interactiveCards = document.querySelectorAll('.glass-card, .bento-item, .timeline-entry-card, .education-card, .distinction-card, .classy-matcher-card, .classy-contact-card');
+  interactiveCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -252,6 +252,30 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.setProperty('--mouse-y', `${y}px`);
     });
   });
+
+  // Portrait 3D Perspective Tilt with Specular Glare Tracking
+  const portraitWrap = document.querySelector('.portrait-stage-wrap');
+  if (portraitWrap) {
+    portraitWrap.addEventListener('mousemove', (e) => {
+      const rect = portraitWrap.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      
+      const tiltX = (-y * 10).toFixed(2);
+      const tiltY = (x * 12).toFixed(2);
+      
+      portraitWrap.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.015, 1.015, 1.015)`;
+      
+      const glareX = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      const glareY = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+      portraitWrap.style.setProperty('--portrait-glare-x', `${glareX}%`);
+      portraitWrap.style.setProperty('--portrait-glare-y', `${glareY}%`);
+    });
+
+    portraitWrap.addEventListener('mouseleave', () => {
+      portraitWrap.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    });
+  }
 
   // ===================================================================
   // 7. MOBILE MENU TOGGLE
@@ -523,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function appendChatMessage(text, isOutgoing) {
     if (!chatBox) return;
     const bubble = document.createElement('div');
-    bubble.className = `chat-entry ${isOutgoing ? 'outgoing' : 'incoming'}`;
+    bubble.className = `chat-entry ${isOutgoing ? 'outgoing' : 'incoming'} chat-msg-animated`;
     
     if (!isOutgoing) {
       bubble.innerHTML = `<span class="chat-sender">Akkshay Kanna:</span> ${text}`;
@@ -814,6 +838,126 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       launchConfetti();
       playUiSound('chime');
+    });
+  });
+
+  // ===================================================================
+  // 17. ANIMATED LUXURY METRICS DIGIT COUNTER
+  // ===================================================================
+  const metricDigits = document.querySelectorAll('.metric-digit');
+  let metricsAnimated = false;
+
+  const metricsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !metricsAnimated) {
+        metricsAnimated = true;
+        animateMetrics();
+      }
+    });
+  }, { threshold: 0.35 });
+
+  const metricsRibbon = document.querySelector('.hero-metrics-ribbon');
+  if (metricsRibbon) metricsObserver.observe(metricsRibbon);
+
+  function animateMetrics() {
+    metricDigits.forEach(digitEl => {
+      const originalText = digitEl.textContent.trim();
+      const match = originalText.match(/^(\d+)(.*)$/);
+      if (!match) return;
+      const targetVal = parseInt(match[1], 10);
+      const suffix = match[2];
+      const isPadded = originalText.startsWith('0') && targetVal < 10;
+
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function updateCounter(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeVal = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const currentVal = Math.round(targetVal * easeVal);
+        const formatted = isPadded ? String(currentVal).padStart(2, '0') : String(currentVal);
+        digitEl.textContent = formatted + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        } else {
+          digitEl.textContent = originalText;
+        }
+      }
+      requestAnimationFrame(updateCounter);
+    });
+  }
+
+  // ===================================================================
+  // 18. LUXURY SCROLL REVEAL ENGINE WITH STAGGERED CASCADES
+  // ===================================================================
+  const revealTargets = document.querySelectorAll(`
+    .section-badge,
+    .section-title,
+    .section-subtitle,
+    .about-lead-card,
+    .about-bento-grid > div,
+    .classy-matcher-card,
+    .project-editorial-card,
+    .bento-item,
+    .timeline-entry-card,
+    .education-card,
+    .distinction-card,
+    .classy-contact-card,
+    .classy-form-card
+  `);
+
+  revealTargets.forEach((el) => {
+    el.classList.add('classy-reveal');
+    const parent = el.parentElement;
+    if (parent && (parent.classList.contains('classy-bento-grid') || parent.classList.contains('about-bento-grid') || parent.classList.contains('editorial-distinctions-grid') || parent.classList.contains('education-editorial-grid'))) {
+      const siblings = Array.from(parent.children);
+      const childIndex = siblings.indexOf(el);
+      if (childIndex >= 0) {
+        el.classList.add(`stagger-${(childIndex % 6) + 1}`);
+      }
+    }
+  });
+
+  const scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -30px 0px'
+  });
+
+  revealTargets.forEach(el => scrollRevealObserver.observe(el));
+
+  // ===================================================================
+  // 19. LIQUID GOLD WAVE RIPPLE ON INTERACTIVE CLICKS
+  // ===================================================================
+  document.querySelectorAll('.btn, .sound-btn, .nav-cta, .matcher-pill, .preset-pill, .skill-tab, .copy-btn').forEach(btn => {
+    btn.classList.add('luxury-ripple-host');
+    btn.addEventListener('click', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const circle = document.createElement('span');
+      const diameter = Math.max(rect.width, rect.height);
+      const radius = diameter / 2;
+
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${e.clientX - rect.left - radius}px`;
+      circle.style.top = `${e.clientY - rect.top - radius}px`;
+      circle.classList.add('luxury-ripple');
+
+      const existingRipple = btn.querySelector('.luxury-ripple');
+      if (existingRipple) existingRipple.remove();
+
+      btn.appendChild(circle);
+
+      setTimeout(() => {
+        circle.remove();
+      }, 700);
     });
   });
 
