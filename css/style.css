@@ -51,110 +51,6 @@
   --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 2. Onyx & Platinum Theme */
-[data-theme="platinum"] {
-  --bg-primary: #070709;
-  --bg-secondary: #0f0f14;
-  --bg-card: rgba(18, 18, 24, 0.75);
-  --bg-card-hover: rgba(26, 26, 36, 0.9);
-  --border-color: rgba(226, 232, 240, 0.14);
-  --border-color-hover: rgba(226, 232, 240, 0.45);
-
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-
-  --accent-gold: #e2e8f0;
-  --accent-gold-bright: #ffffff;
-  --accent-gold-light: #f8fafc;
-  --accent-platinum: #cbd5e1;
-
-  --gradient-gold: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
-  --gradient-gold-dark: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(148, 163, 184, 0.06) 100%);
-  --gradient-text-gold: linear-gradient(135deg, #ffffff 0%, #e2e8f0 60%, #94a3b8 100%);
-  --ambient-glow: rgba(255, 255, 255, 0.1);
-  --shadow-gold: 0 0 35px rgba(255, 255, 255, 0.15);
-}
-
-/* 3. Midnight Tuxedo & Sapphire */
-[data-theme="tuxedo"] {
-  --bg-primary: #04070e;
-  --bg-secondary: #090e1c;
-  --bg-card: rgba(12, 18, 32, 0.75);
-  --bg-card-hover: rgba(18, 26, 46, 0.9);
-  --border-color: rgba(56, 189, 248, 0.16);
-  --border-color-hover: rgba(56, 189, 248, 0.5);
-
-  --text-primary: #f0f9ff;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-
-  --accent-gold: #38bdf8;
-  --accent-gold-bright: #0284c7;
-  --accent-gold-light: #bae6fd;
-  --accent-platinum: #e0f2fe;
-
-  --gradient-gold: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #c5a880 100%);
-  --gradient-gold-dark: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(197, 168, 128, 0.08) 100%);
-  --gradient-text-gold: linear-gradient(135deg, #ffffff 0%, #7dd3fc 60%, #c5a880 100%);
-  --ambient-glow: rgba(56, 189, 248, 0.14);
-  --shadow-gold: 0 0 35px rgba(56, 189, 248, 0.2);
-}
-
-/* 4. Imperial Emerald & Gold */
-[data-theme="emerald"] {
-  --bg-primary: #030805;
-  --bg-secondary: #07120a;
-  --bg-card: rgba(8, 22, 14, 0.78);
-  --bg-card-hover: rgba(12, 32, 20, 0.92);
-  --border-color: rgba(16, 185, 129, 0.18);
-  --border-color-hover: rgba(212, 175, 55, 0.5);
-
-  --text-primary: #ecfdf5;
-  --text-secondary: #a7f3d0;
-  --text-muted: #4ade80;
-
-  --accent-gold: #c5a880;
-  --accent-gold-bright: #10b981;
-  --accent-gold-light: #d1fae5;
-  --accent-platinum: #6ee7b7;
-
-  --gradient-gold: linear-gradient(135deg, #d4af37 0%, #10b981 100%);
-  --gradient-gold-dark: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(212, 175, 55, 0.08) 100%);
-  --gradient-text-gold: linear-gradient(135deg, #ffffff 0%, #a7f3d0 60%, #c5a880 100%);
-  --ambient-glow: rgba(16, 185, 129, 0.12);
-  --shadow-gold: 0 0 35px rgba(16, 185, 129, 0.2);
-}
-
-/* 5. Ivory & Linen Luxury (Light Classy) */
-[data-theme="ivory"] {
-  --bg-primary: #f8f6f2;
-  --bg-secondary: #ede9e1;
-  --bg-card: rgba(255, 255, 255, 0.9);
-  --bg-card-hover: rgba(255, 255, 255, 0.98);
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-color-hover: rgba(180, 130, 60, 0.45);
-
-  --text-primary: #171717;
-  --text-secondary: #525252;
-  --text-muted: #737373;
-
-  --accent-gold: #926227;
-  --accent-gold-bright: #b45309;
-  --accent-gold-light: #fef3c7;
-  --accent-platinum: #404040;
-
-  --gradient-gold: linear-gradient(135deg, #b45309 0%, #78350f 100%);
-  --gradient-gold-dark: linear-gradient(135deg, rgba(180, 83, 9, 0.1) 0%, rgba(120, 53, 15, 0.04) 100%);
-  --gradient-text-gold: linear-gradient(135deg, #1c1917 0%, #78350f 60%, #b45309 100%);
-  --ambient-glow: rgba(180, 83, 9, 0.08);
-
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 10px 25px -4px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.1);
-  --shadow-gold: 0 0 25px rgba(180, 83, 9, 0.12);
-}
-
 /* --------------------------------------------------
    BASE & RESET
    -------------------------------------------------- */
@@ -320,14 +216,6 @@ strong {
   background: rgba(0, 0, 0, 0.95);
   border-bottom-color: rgba(212, 175, 55, 0.22);
   box-shadow: 0 1px 40px rgba(0, 0, 0, 0.6);
-}
-
-[data-theme="ivory"] .navbar {
-  background: rgba(248, 246, 242, 0.92);
-  border-bottom-color: rgba(180, 83, 9, 0.15);
-}
-[data-theme="ivory"] .navbar.scrolled {
-  background: rgba(248, 246, 242, 0.98);
 }
 
 /* ── Layout ── */
@@ -533,88 +421,6 @@ strong {
 .icon-btn.sound-off {
   opacity: 0.4;
 }
-
-/* Theme Picker Dropdown Popover */
-.theme-picker-wrapper {
-  position: relative;
-}
-
-.theme-dropdown {
-  position: absolute;
-  top: calc(100% + 14px);
-  right: 0;
-  width: 220px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-8px);
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
-  z-index: 1200;
-}
-
-.theme-dropdown.open {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.theme-dropdown-header {
-  font-family: var(--font-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent-gold);
-  padding: 4px 8px;
-}
-
-.theme-opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: none;
-  border: 1px solid transparent;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  cursor: pointer;
-  text-align: left;
-  transition: all var(--transition-fast);
-}
-
-.theme-opt:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.theme-opt.active {
-  background: rgba(212, 175, 55, 0.12);
-  border-color: var(--accent-gold);
-}
-
-.theme-swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.theme-swatch.champagne { background: linear-gradient(135deg, #d4af37, #c5a880); }
-.theme-swatch.platinum { background: linear-gradient(135deg, #ffffff, #94a3b8); }
-.theme-swatch.tuxedo { background: linear-gradient(135deg, #38bdf8, #0284c7); }
-.theme-swatch.emerald { background: linear-gradient(135deg, #10b981, #d4af37); }
-.theme-swatch.ivory { background: linear-gradient(135deg, #f8f6f2, #b45309); border: 1px solid #d4d4d4; }
 
 .mobile-only {
   display: none;
@@ -906,17 +712,6 @@ main {
   -webkit-text-fill-color: transparent;
   line-height: 1.1;
   text-shadow: none;
-}
-
-[data-theme="ivory"] .hero-name-single {
-  background: linear-gradient(135deg, #1a1a1a 0%, #3d2e00 50%, #7a5c00 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-[data-theme="ivory"] .hero-title {
-  color: #171717;
 }
 
 .hero-subtitle-wrap {
@@ -1339,10 +1134,6 @@ main {
   padding: 28px;
 }
 
-[data-theme="ivory"] .match-evaluation-pane {
-  background: #ffffff;
-}
-
 .eval-header {
   display: flex;
   align-items: center;
@@ -1418,10 +1209,6 @@ main {
   border-radius: var(--radius-md);
   margin-bottom: 22px;
   border: 1px solid var(--border-color);
-}
-
-[data-theme="ivory"] .studio-window-bar {
-  background: rgba(0, 0, 0, 0.04);
 }
 
 .window-controls {
@@ -1527,10 +1314,6 @@ main {
   border-radius: var(--radius-md);
   padding: 20px;
   margin-bottom: 24px;
-}
-
-[data-theme="ivory"] .studio-simulator-console {
-  background: #fdfdfd;
 }
 
 .console-top {
@@ -2184,11 +1967,6 @@ main {
   font-size: 0.95rem;
   outline: none;
   transition: border-color var(--transition-fast);
-}
-
-[data-theme="ivory"] .form-field input, 
-[data-theme="ivory"] .form-field textarea {
-  background: #ffffff;
 }
 
 .form-field input:focus, .form-field textarea:focus {

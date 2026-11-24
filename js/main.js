@@ -119,72 +119,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 3. CLASSY THEME SELECTOR (CHAMPAGNE, PLATINUM, TUXEDO, EMERALD, IVORY)
+  // 3. SIGNATURE BLACK & GOLD PALETTE (PERMANENTLY LOCKED)
   // ===================================================================
-  const themeMenuBtn = document.getElementById('theme-menu-btn');
-  const themeDropdown = document.getElementById('theme-dropdown');
-  const themeOptions = document.querySelectorAll('.theme-opt');
-  const dockThemeButtons = document.querySelectorAll('.dock-theme-btn');
-  const htmlRoot = document.documentElement;
-
-  const savedTheme = localStorage.getItem('akkshay_portfolio_theme') || 'champagne';
-  applyTheme(savedTheme);
-
-  function applyTheme(themeName) {
-    htmlRoot.setAttribute('data-theme', themeName);
-    localStorage.setItem('akkshay_portfolio_theme', themeName);
-
-    themeOptions.forEach(opt => {
-      if (opt.getAttribute('data-theme') === themeName) {
-        opt.classList.add('active');
-      } else {
-        opt.classList.remove('active');
-      }
-    });
-
-    dockThemeButtons.forEach(btn => {
-      if (btn.getAttribute('data-theme') === themeName) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-  }
-
-  if (themeMenuBtn && themeDropdown) {
-    themeMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      themeDropdown.classList.toggle('open');
-      playUiSound('blip');
-    });
-
-    document.addEventListener('click', () => {
-      themeDropdown.classList.remove('open');
-    });
-
-    themeDropdown.addEventListener('click', (e) => {
-      e.stopPropagation();
-    });
-
-    themeOptions.forEach(opt => {
-      opt.addEventListener('click', () => {
-        const selected = opt.getAttribute('data-theme');
-        applyTheme(selected);
-        themeDropdown.classList.remove('open');
-        playUiSound('chime');
-        showToast(`Theme aesthetic: ${opt.querySelector('span:last-child').textContent} ✨`);
-      });
-    });
-  }
-
-  dockThemeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const selected = btn.getAttribute('data-theme');
-      applyTheme(selected);
-      playUiSound('chime');
-      showToast(`Classy aesthetic updated ✨`);
-    });
-  });
+  document.documentElement.setAttribute('data-theme', 'champagne');
+  try {
+    localStorage.setItem('akkshay_portfolio_theme', 'champagne');
+  } catch (e) {}
 
   // ===================================================================
   // 4. COMMAND PALETTE (CTRL+K SPOTLIGHT SEARCH)

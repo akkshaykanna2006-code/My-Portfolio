@@ -59,7 +59,7 @@
     <li><span class="term-cmd">match</span>        - Recruiter alignment evaluation</li>
     <li><span class="term-cmd">accolades</span>    - Leadership, certifications & athletic honours</li>
     <li><span class="term-cmd">contact</span>      - Direct correspondence channels</li>
-    <li><span class="term-cmd">theme [name]</span> - Classy themes: champagne | platinum | tuxedo | emerald | ivory</li>
+    <li><span class="term-cmd">theme</span>        - Displays signature Obsidian Black & Gold palette</li>
     <li><span class="term-cmd">sound</span>        - Toggle synthesized acoustic feedback</li>
     <li><span class="term-cmd">hire</span>         - Navigate to direct communication</li>
     <li><span class="term-cmd">clear</span>        - Clear terminal log</li>
@@ -156,21 +156,10 @@
       return `<p>Toggled synthesized audio feedback.</p>`;
     },
 
-    theme: (args) => {
-      const valid = ['champagne', 'platinum', 'tuxedo', 'emerald', 'ivory'];
-      const target = args && args[0] ? args[0].toLowerCase() : null;
-
-      if (target && valid.includes(target)) {
-        document.documentElement.setAttribute('data-theme', target);
-        localStorage.setItem('akkshay_portfolio_theme', target);
-        return `Classy aesthetic set to: <strong>${target}</strong> ✨`;
-      } else {
-        const current = document.documentElement.getAttribute('data-theme') || 'champagne';
-        const next = valid[(valid.indexOf(current) + 1) % valid.length];
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('akkshay_portfolio_theme', next);
-        return `Aesthetic shifted to: <strong>${next}</strong>. (Available: ${valid.join(', ')})`;
-      }
+    theme: () => {
+      document.documentElement.setAttribute('data-theme', 'champagne');
+      try { localStorage.setItem('akkshay_portfolio_theme', 'champagne'); } catch (e) {}
+      return `Portfolio is permanently styled in the signature <strong>Champagne Noir (Obsidian Black & Metallic Gold)</strong> palette color-matched to Akkshay's portrait. ✨`;
     },
 
     clear: () => {

@@ -39,12 +39,9 @@
     }
 
     draw() {
-      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = isDark 
-        ? `rgba(99, 102, 241, ${this.alpha})` 
-        : `rgba(99, 102, 241, ${this.alpha * 0.7})`;
+      ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha * 0.7})`;
       ctx.fill();
     }
 
@@ -84,7 +81,6 @@
   }
 
   function connectParticles() {
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     const maxDistance = 125;
 
     for (let a = 0; a < particles.length; a++) {
@@ -94,12 +90,10 @@
         const distance = Math.hypot(dx, dy);
 
         if (distance < maxDistance) {
-          const opacity = (1 - distance / maxDistance) * (isDark ? 0.22 : 0.12);
+          const opacity = (1 - distance / maxDistance) * 0.18;
           ctx.beginPath();
-          ctx.strokeStyle = isDark 
-            ? `rgba(56, 189, 248, ${opacity})` 
-            : `rgba(67, 56, 202, ${opacity})`;
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity})`;
+          ctx.lineWidth = 0.7;
           ctx.moveTo(particles[a].x, particles[a].y);
           ctx.lineTo(particles[b].x, particles[b].y);
           ctx.stroke();
