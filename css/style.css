@@ -659,10 +659,29 @@ main {
 }
 
 .section-title {
+  position: relative;
   font-size: 2.8rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-full);
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.section-title.is-revealed::after {
+  width: 55px;
 }
 
 .section-subtitle {
@@ -921,6 +940,60 @@ main {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ── Floating Champagne Gold Bokeh Orbs (Depth Field) ── */
+.portrait-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  -webkit-filter: blur(28px);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orb-1 {
+  top: -24px;
+  right: -24px;
+  width: 95px;
+  height: 95px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.42) 0%, transparent 70%);
+  animation: bokehFloat1 7s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  bottom: 30px;
+  left: -35px;
+  width: 125px;
+  height: 125px;
+  background: radial-gradient(circle, rgba(197, 168, 128, 0.38) 0%, transparent 70%);
+  animation: bokehFloat2 8.5s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  top: 42%;
+  right: -30px;
+  width: 75px;
+  height: 75px;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.35) 0%, transparent 70%);
+  animation: bokehFloat3 6.2s ease-in-out infinite alternate;
+}
+
+@keyframes bokehFloat1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-14px, 16px) scale(1.15); }
+}
+
+@keyframes bokehFloat2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(16px, -14px) scale(0.92); }
+}
+
+@keyframes bokehFloat3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-10px, -18px) scale(1.22); }
+}
+
 .portrait-halo {
   position: absolute;
   top: 5%;
@@ -963,11 +1036,71 @@ main {
   box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 45px 95px rgba(0, 0, 0, 1), 0 0 45px rgba(212, 175, 55, 0.18);
 }
 
+/* ── Golden Perimeter Laser Beam ── */
+.portrait-border-beam {
+  position: absolute;
+  inset: -1px;
+  border-radius: 5px;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg) at 50% 50%,
+    transparent 0deg,
+    rgba(212, 175, 55, 0.85) 30deg,
+    rgba(254, 243, 199, 1) 45deg,
+    rgba(212, 175, 55, 0.85) 60deg,
+    transparent 110deg,
+    transparent 360deg
+  );
+  animation: borderBeamTravel 8s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1.5px;
+  opacity: 0.9;
+}
+
+@keyframes borderBeamTravel {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ── Studio Spotlight Shimmer Sweep ── */
+.portrait-light-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.02) 42%,
+    rgba(254, 243, 199, 0.14) 50%,
+    rgba(212, 175, 55, 0.02) 58%,
+    transparent 100%
+  );
+  transform: translateX(-150%) skewX(-20deg);
+  animation: studioLightSweep 8.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes studioLightSweep {
+  0%, 35% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  65%, 100% {
+    transform: translateX(180%) skewX(-20deg);
+  }
+}
+
 /* Dynamic Interactive Glare Overlay on Portrait */
 .portrait-glare {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--portrait-glare-x, 50%) var(--portrait-glare-y, 50%), rgba(254, 243, 199, 0.12) 0%, transparent 65%);
+  background: radial-gradient(circle at var(--portrait-glare-x, 50%) var(--portrait-glare-y, 50%), rgba(254, 243, 199, 0.15) 0%, transparent 60%);
   pointer-events: none;
   z-index: 5;
   opacity: 0;
@@ -997,11 +1130,12 @@ main {
   max-height: 580px;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .portrait-frame:hover .portrait-image {
-  transform: scale(1.03);
+  transform: scale(1.035);
 }
 
 .portrait-vignette-bottom {
@@ -1012,6 +1146,48 @@ main {
   height: 30%;
   background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 1) 100%);
   pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Studio Camera Viewfinder Corner Brackets ── */
+.corner-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(212, 175, 55, 0.65);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 6;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.corner-tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+.corner-tr { top: -8px; right: -8px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: -8px; left: -8px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+
+.portrait-stage-wrap:hover .corner-tl {
+  transform: translate(-5px, -5px);
+  border-color: var(--accent-gold-bright);
+  filter: drop-shadow(0 0 6px var(--accent-gold));
+}
+
+.portrait-stage-wrap:hover .corner-tr {
+  transform: translate(5px, -5px);
+  border-color: var(--accent-gold-bright);
+  filter: drop-shadow(0 0 6px var(--accent-gold));
+}
+
+.portrait-stage-wrap:hover .corner-bl {
+  transform: translate(-5px, 5px);
+  border-color: var(--accent-gold-bright);
+  filter: drop-shadow(0 0 6px var(--accent-gold));
+}
+
+.portrait-stage-wrap:hover .corner-br {
+  transform: translate(5px, 5px);
+  border-color: var(--accent-gold-bright);
+  filter: drop-shadow(0 0 6px var(--accent-gold));
 }
 
 /* Floating Badges on Portrait with Levitation */
@@ -1030,6 +1206,7 @@ main {
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
   animation: badgeFloat 5.5s ease-in-out infinite;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  transform-style: preserve-3d;
 }
 
 .portrait-badge:hover {
@@ -2675,6 +2852,80 @@ main {
 .nav-brand:hover .brand-monogram {
   transform: scale(1.08) rotate(-3deg);
   box-shadow: 0 4px 20px rgba(212, 175, 55, 0.55);
+}
+
+/* ── 10. Floating Back-to-Top with Circular Gold Progress Ring ── */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(14, 14, 18, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 950;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.9);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.back-to-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.back-to-top-btn:hover {
+  border-color: var(--accent-gold-bright);
+  color: #000;
+  background: var(--gradient-gold);
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.45);
+}
+
+.back-to-top-btn .progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.15);
+  stroke-width: 2.5;
+}
+
+.progress-ring-circle {
+  fill: none;
+  stroke: var(--accent-gold-bright);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 131.95;
+  stroke-dashoffset: 131.95;
+  transition: stroke-dashoffset 0.15s ease-out;
+}
+
+.back-to-top-btn i {
+  position: relative;
+  z-index: 2;
+  font-size: 0.95rem;
+  transition: transform 0.3s ease;
+}
+
+.back-to-top-btn:hover i {
+  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------

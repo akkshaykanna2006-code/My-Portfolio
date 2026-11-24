@@ -181,24 +181,41 @@
 
         <!-- Right: Studio Portrait in Tailored Black Suit (Seamless Background Blend) -->
         <div class="hero-portrait-column">
-          <div class="portrait-stage-wrap">
+          <div class="portrait-stage-wrap" id="portrait-stage">
             <div class="portrait-halo"></div>
-            
-            <div class="portrait-frame">
+
+            <!-- Floating Champagne Gold Bokeh Orbs (Depth Atmosphere) -->
+            <div class="portrait-bokeh orb-1"></div>
+            <div class="portrait-bokeh orb-2"></div>
+            <div class="portrait-bokeh orb-3"></div>
+
+            <div class="portrait-frame" id="portrait-frame">
+              <!-- Golden perimeter laser beam -->
+              <div class="portrait-border-beam"></div>
+
               <img src="assets/akkshay.jpg" alt="Akkshay Kanna M - Tailored Black Suit" class="portrait-image" id="profile-img">
+              
+              <!-- Studio lighting reflection sweep -->
+              <div class="portrait-light-sweep"></div>
+              
               <div class="portrait-vignette-bottom"></div>
               <div class="portrait-glare"></div>
             </div>
 
-            <!-- Floating Editorial Glass Badges -->
-
-            <div class="portrait-badge badge-bottom-left">
+            <!-- Floating Editorial Glass Badges with 3D Parallax -->
+            <div class="portrait-badge badge-bottom-left" id="portrait-badge-bottom">
               <i class="fa-solid fa-shield-halved badge-icon"></i>
               <div>
                 <strong>Amrita Vishwa Vidyapeetham</strong>
                 <span>MCA (AI & Data Science)</span>
               </div>
             </div>
+
+            <!-- Studio Camera Viewfinder Corner Brackets -->
+            <div class="corner-bracket corner-tl"></div>
+            <div class="corner-bracket corner-tr"></div>
+            <div class="corner-bracket corner-bl"></div>
+            <div class="corner-bracket corner-br"></div>
           </div>
         </div>
 
@@ -1189,6 +1206,15 @@
       </div>
     </div>
   </div>
+
+  <!-- FLOATING CLASSY BACK-TO-TOP WITH CIRCULAR PROGRESS RING -->
+  <button id="back-to-top" class="back-to-top-btn sound-btn" aria-label="Back to Top" title="Back to Top">
+    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
+      <circle class="progress-ring-bg" cx="24" cy="24" r="21"></circle>
+      <circle class="progress-ring-circle" id="progress-circle" cx="24" cy="24" r="21"></circle>
+    </svg>
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
   <!-- FLOATING QUICK TOAST NOTIFICATION -->
   <div id="toast" class="toast">

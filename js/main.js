@@ -218,17 +218,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 5. READING SCROLL PROGRESS BAR + NAVBAR SCROLLED STATE
+  // 5. READING SCROLL PROGRESS BAR, NAVBAR & BACK-TO-TOP RING
   // ===================================================================
   const progressBar = document.getElementById('scroll-progress');
   const navbarEl = document.getElementById('navbar');
+  const backToTopBtn = document.getElementById('back-to-top');
+  const progressCircle = document.getElementById('progress-circle');
+  const circumference = 131.95; // 2 * Math.PI * 21
 
   window.addEventListener('scroll', () => {
     const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (totalHeight > 0 && progressBar) {
-      const progress = (window.scrollY / totalHeight) * 100;
-      progressBar.style.width = `${progress}%`;
+    if (totalHeight > 0) {
+      const scrollPercent = Math.min(Math.max(window.scrollY / totalHeight, 0), 1);
+      if (progressBar) progressBar.style.width = `${scrollPercent * 100}%`;
+      
+      // Update circular gold progress ring
+      if (progressCircle) {
+        const offset = circumference - (scrollPercent * circumference);
+        progressCircle.style.strokeDashoffset = offset;
+      }
     }
+    
     // Add scrolled class to navbar for elevated glass effect
     if (navbarEl) {
       if (window.scrollY > 60) {
@@ -237,10 +247,26 @@ document.addEventListener('DOMContentLoaded', () => {
         navbarEl.classList.remove('scrolled');
       }
     }
+
+    // Toggle Back-To-Top button visibility
+    if (backToTopBtn) {
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    }
   });
 
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playUiSound('chime');
+    });
+  }
+
   // ===================================================================
-  // 6. 3D INTERACTIVE TILT & DYNAMIC LIGHT SPOTLIGHT
+  // 6. 3D MULTI-LAYER OPTICAL PARALLAX & DYNAMIC LIGHT SPOTLIGHT
   // ===================================================================
   const interactiveCards = document.querySelectorAll('.glass-card, .bento-item, .timeline-entry-card, .education-card, .distinction-card, .classy-matcher-card, .classy-contact-card');
   interactiveCards.forEach(card => {
@@ -253,19 +279,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Portrait 3D Perspective Tilt with Specular Glare Tracking
-  const portraitWrap = document.querySelector('.portrait-stage-wrap');
+  // Portrait 3D Multi-Layer Optical Parallax with Specular Glare Tracking
+  const portraitWrap = document.getElementById('portrait-stage');
+  const portraitImg = document.getElementById('profile-img');
+  const portraitBadge = document.getElementById('portrait-badge-bottom');
+  const bokehOrbs = document.querySelectorAll('.portrait-bokeh');
+
   if (portraitWrap) {
     portraitWrap.addEventListener('mousemove', (e) => {
       const rect = portraitWrap.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       
-      const tiltX = (-y * 10).toFixed(2);
-      const tiltY = (x * 12).toFixed(2);
+      const tiltX = (-y * 12).toFixed(2);
+      const tiltY = (x * 14).toFixed(2);
       
-      portraitWrap.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.015, 1.015, 1.015)`;
+      // Stage outer tilt in 3D space
+      portraitWrap.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.018, 1.018, 1.018)`;
       
+      // Photo reverse parallax: creates holographic depth in the frame
+      if (portraitImg) {
+        const imgPxX = (-x * 14).toFixed(1);
+        const imgPxY = (-y * 14).toFixed(1);
+        portraitImg.style.transform = `scale(1.05) translate3d(${imgPxX}px, ${imgPxY}px, 0)`;
+      }
+
+      // Badge parallax: floats forward in 3D
+      if (portraitBadge) {
+        const badgeX = (x * 16).toFixed(1);
+        const badgeY = (y * 16).toFixed(1);
+        portraitBadge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 35px)`;
+      }
+
+      // Bokeh orbs drifting with inertia
+      bokehOrbs.forEach((orb, i) => {
+        const factor = (i + 1) * 7;
+        orb.style.transform = `translate3d(${(x * factor).toFixed(1)}px, ${(y * factor).toFixed(1)}px, 0)`;
+      });
+
+      // Glare reflection position
       const glareX = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
       const glareY = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
       portraitWrap.style.setProperty('--portrait-glare-x', `${glareX}%`);
@@ -274,6 +326,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     portraitWrap.addEventListener('mouseleave', () => {
       portraitWrap.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      if (portraitImg) portraitImg.style.transform = `scale(1) translate3d(0, 0, 0)`;
+      if (portraitBadge) portraitBadge.style.transform = `translate3d(0, 0, 0)`;
+      bokehOrbs.forEach(orb => orb.style.transform = `translate3d(0, 0, 0)`);
     });
   }
 
