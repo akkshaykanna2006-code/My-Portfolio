@@ -159,7 +159,7 @@
     theme: () => {
       document.documentElement.setAttribute('data-theme', 'champagne');
       try { localStorage.setItem('akkshay_portfolio_theme', 'champagne'); } catch (e) {}
-      return `Portfolio is permanently styled in the signature <strong>Champagne Noir (Obsidian Black & Metallic Gold)</strong> palette color-matched to Akkshay's portrait. ✨`;
+      return `Portfolio is styled in the signature <strong>Midnight Sovereign (Cosmic Obsidian & 24K Venetian Liquid Gold with Diamond Platinum Accents)</strong> palette. ✨`;
     },
 
     clear: () => {

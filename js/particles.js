@@ -41,7 +41,7 @@
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha * 0.7})`;
+      ctx.fillStyle = `rgba(223, 180, 125, ${this.alpha * 0.8})`;
       ctx.fill();
     }
 
@@ -90,9 +90,9 @@
         const distance = Math.hypot(dx, dy);
 
         if (distance < maxDistance) {
-          const opacity = (1 - distance / maxDistance) * 0.18;
+          const opacity = (1 - distance / maxDistance) * 0.22;
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity})`;
+          ctx.strokeStyle = `rgba(223, 180, 125, ${opacity})`;
           ctx.lineWidth = 0.7;
           ctx.moveTo(particles[a].x, particles[a].y);
           ctx.lineTo(particles[b].x, particles[b].y);
