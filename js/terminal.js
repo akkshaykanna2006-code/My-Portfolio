@@ -89,7 +89,7 @@
     match: () => `
 <div class="cmd-response">
   <p>🎯 <strong style="color: var(--accent-gold);">Recruiter Role Compatibility:</strong></p>
-  <p>• <strong>Front-End Developer:</strong> 98% Match (Pinnacle Systems, HTML/CSS/JS, Component UI)</p>
+  <p>• <strong>Software Developer:</strong> 98% Match (Pinnacle Systems, Python, Java, Web Systems, AI)</p>
   <p>• <strong>Full-Stack Developer:</strong> 96% Match (Real-Time Chat, AJAX, PHP/MySQL, Auth)</p>
   <p>• <strong>AI & Python Developer:</strong> 94% Match (MCA AI & Data Science, ScamShield OCR, Springboard)</p>
   <p>• <strong>Graduate Software Engineer:</strong> 100% Match (OOP, DSA, DBMS, Placement Coordinator)</p>

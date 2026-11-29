@@ -412,9 +412,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const ROLE_DATA = {
     frontend: {
       percent: "98%",
-      title: "Front-End Developer Role",
-      desc: "Direct internship experience at Pinnacle Systems crafting responsive web layouts in semantic HTML5, CSS3, and modern JavaScript (ES6+). Sound foundational grasp of React components, state hierarchies, CSS Grid/Flexbox, cross-browser compatibility, and client-side performance.",
-      skills: ["HTML5 & CSS3", "JavaScript (ES6+)", "React (Basics)", "AJAX Streaming", "UI/UX Architecture"]
+      title: "Software Developer Role",
+      desc: "Combines front-end engineering precision from industry internship at Pinnacle Systems with core programming in Python, Java, C/C++, and robust back-end web architecture. Skilled in data structures, OOP design patterns, relational DBMS, and building secure real-time web applications.",
+      skills: ["Python & Java", "JavaScript (ES6+)", "HTML5 & CSS3", "MySQL & SQL", "OOP & Data Structures", "RESTful Architecture"]
     },
     fullstack: {
       percent: "96%",
