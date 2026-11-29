@@ -97,13 +97,13 @@
 
     projects: () => `
 <div class="cmd-response">
-  <p><strong>01. ScamShield AI | Intelligent Online Scam Detection Platform</strong></p>
-  <p>    Stack: PHP, MySQL, JavaScript, Tesseract.js OCR, Chart.js</p>
-  <p>    Highlights: Rule-based regex threat detection, screenshot text extraction, risk scoring.</p>
-  <br>
-  <p><strong>02. Real-Time Chat Application with Administrative Panel</strong></p>
+  <p><strong>01. Real-Time Chat Application with Administrative Panel</strong></p>
   <p>    Stack: HTML5, CSS3, JavaScript, PHP, MySQL, AJAX, PHPMailer</p>
   <p>    Highlights: Instant message streaming without reloads, 2FA email OTP, Bcrypt security.</p>
+  <br>
+  <p><strong>02. ScamShield AI | Intelligent Online Scam Detection Platform</strong></p>
+  <p>    Stack: PHP, MySQL, JavaScript, Tesseract.js OCR, Chart.js</p>
+  <p>    Highlights: Rule-based regex threat detection, screenshot text extraction, risk scoring.</p>
 </div>`,
 
     experience: () => `
