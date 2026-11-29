@@ -57,7 +57,7 @@
     <li><span class="term-cmd">experience</span>   - Pinnacle Systems front-end internship</li>
     <li><span class="term-cmd">education</span>    - MCA (AI & Data Science) Amrita & BCA Kongu</li>
     <li><span class="term-cmd">match</span>        - Recruiter alignment evaluation</li>
-    <li><span class="term-cmd">accolades</span>    - Leadership, certifications & athletic honours</li>
+    <li><span class="term-cmd">achievements</span> - Leadership, certifications & athletic honours</li>
     <li><span class="term-cmd">contact</span>      - Direct correspondence channels</li>
     <li><span class="term-cmd">theme</span>        - Displays signature Obsidian Black & Gold palette</li>
     <li><span class="term-cmd">sound</span>        - Toggle synthesized acoustic feedback</li>
@@ -126,13 +126,17 @@
   <p>• <strong>HSC</strong> (68.33%) & <strong>SSLC</strong> (60%)</p>
 </div>`,
 
-    accolades: () => `
+    achievements: () => `
 <div class="cmd-response">
   <p>• <strong>Infosys Springboard:</strong> C Programming, IoT Platforms, Intro to AI</p>
   <p>• <strong>AI NextGen Summit:</strong> Workshop on Next-Gen Developer AI Tools</p>
   <p>• <strong>Executive Mandates:</strong> Students Placement Coordinator (SPC), Fine Arts Chairman, NSS Member</p>
   <p>• <strong>Sports & Culture:</strong> District Winner in Throw Ball, Softball, Dance; 2nd Runner-up Shot Put</p>
 </div>`,
+
+    accolades: function () {
+      return COMMANDS.achievements();
+    },
 
     contact: () => `
 <div class="cmd-response">
@@ -159,7 +163,7 @@
     theme: () => {
       document.documentElement.setAttribute('data-theme', 'champagne');
       try { localStorage.setItem('akkshay_portfolio_theme', 'champagne'); } catch (e) {}
-      return `Portfolio is styled in the signature <strong>Midnight Sovereign (Cosmic Obsidian & 24K Venetian Liquid Gold with Diamond Platinum Accents)</strong> palette. ✨`;
+      return `Portfolio is permanently styled in the signature <strong>Champagne Noir (Obsidian Black & Metallic Gold)</strong> palette color-matched to Akkshay's portrait. ✨`;
     },
 
     clear: () => {
