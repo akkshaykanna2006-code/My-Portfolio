@@ -109,7 +109,7 @@
     experience: () => `
 <div class="cmd-response">
   <p><strong>Front-End Development Intern @ Pinnacle Systems</strong></p>
-  <p>Location: Tiruppur, Tamil Nadu | Sep 2025 – Oct 2025</p>
+  <p>Location: Tiruppur, Tamil Nadu | Sep 2025 to Oct 2025</p>
   <p>- Engineered responsive web page layouts with semantic HTML, CSS & JavaScript.</p>
   <p>- Implemented component-based modular structure and practical React fundamentals.</p>
   <p>- Ensured cross-browser compatibility, layout performance, and agile sprint delivery.</p>
@@ -117,10 +117,10 @@
 
     education: () => `
 <div class="cmd-response">
-  <p>• <strong>MCA (Artificial Intelligence & Data Science)</strong> [2026 – Present]</p>
+  <p>• <strong>MCA (Artificial Intelligence & Data Science)</strong> [2026 - Present]</p>
   <p>  Amrita Vishwa Vidyapeetham, Kochi Campus, Kerala</p>
   <br>
-  <p>• <strong>BCA (Bachelor of Computer Applications)</strong> [2023 – 2026] - 70% Merit</p>
+  <p>• <strong>BCA (Bachelor of Computer Applications)</strong> [2023 - 2026] - 70% Merit</p>
   <p>  Kongu Arts and Science College, Erode, Tamil Nadu</p>
   <br>
   <p>• <strong>HSC</strong> (68.33%) & <strong>SSLC</strong> (60%)</p>
