@@ -76,9 +76,9 @@ function handleRequest(req, res) {
     return;
   }
 
-  // Reject null bytes
-  if (rawPath.includes('\0')) {
-    sendError(res, 400, '400 Bad Request');
+  // Reject null bytes and explicit parent-directory traversal segments
+  if (rawPath.includes('\0') || rawPath.split('/').includes('..') || rawPath.includes('\\')) {
+    sendError(res, 403, '403 Forbidden');
     return;
   }
 
