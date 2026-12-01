@@ -8,24 +8,35 @@
   const canvas = document.getElementById('ambient-canvas');
   if (!canvas) return;
 
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ctx = canvas.getContext('2d');
-  let width, height;
+  let width = 0, height = 0;
   let particles = [];
   let mouse = { x: null, y: null, radius: 120 };
+  let animFrameId = null;
 
   // Responsive Particle Density Configuration
   function getParticleCount() {
     const area = window.innerWidth * window.innerHeight;
     if (window.innerWidth < 768) {
-      return Math.max(Math.floor(area / 16000), 18);
+      return Math.min(Math.max(Math.floor(area / 20000), 16), 34);
     }
     return Math.min(Math.max(Math.floor(area / 11000), 25), 95);
   }
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+  function resize(forceInit = false) {
+    const newWidth = window.innerWidth;
+    const newHeight = window.innerHeight;
+    // Ignore minor height-only changes from mobile browser URL bar collapse
+    if (!forceInit && width === newWidth && Math.abs(height - newHeight) < 160) {
+      return;
+    }
+    width = canvas.width = newWidth;
+    height = canvas.height = newHeight;
     initParticles();
+    if (prefersReducedMotion) {
+      drawStaticFrame();
+    }
   }
 
   class Particle {
@@ -102,7 +113,19 @@
     }
   }
 
+  function drawStaticFrame() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].draw();
+    }
+    connectParticles();
+  }
+
   function animate() {
+    if (prefersReducedMotion) {
+      drawStaticFrame();
+      return;
+    }
     ctx.clearRect(0, 0, width, height);
 
     for (let i = 0; i < particles.length; i++) {
@@ -110,38 +133,42 @@
     }
 
     connectParticles();
-    requestAnimationFrame(animate);
+    animFrameId = requestAnimationFrame(animate);
   }
 
-  // Event Listeners
+  // Event Listeners (debounced resize for mobile performance)
+  let resizeTimer = null;
   window.addEventListener('resize', () => {
-    resize();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => resize(false), 120);
   });
 
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
+  if (!prefersReducedMotion) {
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    }, { passive: true });
 
-  window.addEventListener('mouseleave', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
+    window.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
 
-  // Touch Support
-  window.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 0) {
-      mouse.x = e.touches[0].clientX;
-      mouse.y = e.touches[0].clientY;
-    }
-  }, { passive: true });
+    // Touch Support
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    }, { passive: true });
 
-  window.addEventListener('touchend', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
+    window.addEventListener('touchend', () => {
+      mouse.x = null;
+      mouse.y = null;
+    }, { passive: true });
+  }
 
   // Initialize
-  resize();
+  resize(true);
   animate();
 })();

@@ -231,45 +231,59 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 5. READING SCROLL PROGRESS BAR, NAVBAR & BACK-TO-TOP RING
+  // 5. READING SCROLL PROGRESS BAR, NAVBAR, ACTIVE LINK & BACK-TO-TOP
   // ===================================================================
   const progressBar = document.getElementById('scroll-progress');
   const navbarEl = document.getElementById('navbar');
   const backToTopBtn = document.getElementById('back-to-top');
   const progressCircle = document.getElementById('progress-circle');
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-links .nav-link');
   const circumference = 131.95; // 2 * Math.PI * 21
 
-  window.addEventListener('scroll', () => {
+  let scrollTicking = false;
+  function handleScrollUpdate() {
+    scrollTicking = false;
+    const currentY = window.scrollY || window.pageYOffset;
     const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+
     if (totalHeight > 0) {
-      const scrollPercent = Math.min(Math.max(window.scrollY / totalHeight, 0), 1);
+      const scrollPercent = Math.min(Math.max(currentY / totalHeight, 0), 1);
       if (progressBar) progressBar.style.width = `${scrollPercent * 100}%`;
-      
-      // Update circular gold progress ring
+
       if (progressCircle) {
-        const offset = circumference - (scrollPercent * circumference);
-        progressCircle.style.strokeDashoffset = offset;
-      }
-    }
-    
-    // Add scrolled class to navbar for elevated glass effect
-    if (navbarEl) {
-      if (window.scrollY > 60) {
-        navbarEl.classList.add('scrolled');
-      } else {
-        navbarEl.classList.remove('scrolled');
+        progressCircle.style.strokeDashoffset = circumference - (scrollPercent * circumference);
       }
     }
 
-    // Toggle Back-To-Top button visibility
-    if (backToTopBtn) {
-      if (window.scrollY > 400) {
-        backToTopBtn.classList.add('visible');
-      } else {
-        backToTopBtn.classList.remove('visible');
-      }
+    if (navbarEl) {
+      navbarEl.classList.toggle('scrolled', currentY > 60);
     }
-  });
+
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', currentY > 400);
+    }
+
+    sections.forEach(current => {
+      const sectionHeight = current.offsetHeight;
+      const sectionTop = current.offsetTop - 130;
+      const sectionId = current.getAttribute('id');
+
+      if (currentY >= sectionTop && currentY < sectionTop + sectionHeight) {
+        navItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === `#${sectionId}`);
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(handleScrollUpdate);
+    }
+  }, { passive: true });
+  handleScrollUpdate();
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -281,16 +295,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===================================================================
   // 6. 3D MULTI-LAYER OPTICAL PARALLAX & DYNAMIC LIGHT SPOTLIGHT
   // ===================================================================
+  const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const interactiveCards = document.querySelectorAll('.glass-card, .bento-item, .timeline-entry-card, .edu-card, .distinction-card, .classy-matcher-card, .classy-contact-card, .classy-project-card, .skill-card');
-  interactiveCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
+  if (hasFinePointer && !prefersReducedMotion) {
+    interactiveCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      }, { passive: true });
     });
-  });
+  }
 
   // Portrait 3D Multi-Layer Optical Parallax with Specular Glare Tracking
   const portraitWrap = document.getElementById('portrait-stage');
@@ -298,18 +317,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const portraitBadge = document.getElementById('portrait-badge-bottom');
   const bokehOrbs = document.querySelectorAll('.portrait-bokeh');
 
-  if (portraitWrap) {
+  if (portraitWrap && hasFinePointer && !prefersReducedMotion) {
     portraitWrap.addEventListener('mousemove', (e) => {
       const rect = portraitWrap.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      
+
       const tiltX = (-y * 12).toFixed(2);
       const tiltY = (x * 14).toFixed(2);
-      
+
       // Stage outer tilt in 3D space
       portraitWrap.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.018, 1.018, 1.018)`;
-      
+
       // Photo reverse parallax: creates holographic depth in the frame
       if (portraitImg) {
         const imgPxX = (-x * 14).toFixed(1);
@@ -317,8 +336,8 @@ document.addEventListener('DOMContentLoaded', () => {
         portraitImg.style.transform = `scale(1.05) translate3d(${imgPxX}px, ${imgPxY}px, 0)`;
       }
 
-      // Badge parallax: floats forward in 3D
-      if (portraitBadge) {
+      // Badge parallax: floats forward in 3D (only when overlaid on desktop)
+      if (portraitBadge && window.innerWidth > 768) {
         const badgeX = (x * 16).toFixed(1);
         const badgeY = (y * 16).toFixed(1);
         portraitBadge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 35px)`;
@@ -335,38 +354,63 @@ document.addEventListener('DOMContentLoaded', () => {
       const glareY = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
       portraitWrap.style.setProperty('--portrait-glare-x', `${glareX}%`);
       portraitWrap.style.setProperty('--portrait-glare-y', `${glareY}%`);
-    });
+    }, { passive: true });
 
     portraitWrap.addEventListener('mouseleave', () => {
-      portraitWrap.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-      if (portraitImg) portraitImg.style.transform = `scale(1) translate3d(0, 0, 0)`;
-      if (portraitBadge) portraitBadge.style.transform = `translate3d(0, 0, 0)`;
-      bokehOrbs.forEach(orb => orb.style.transform = `translate3d(0, 0, 0)`);
+      portraitWrap.style.transform = '';
+      if (portraitImg) portraitImg.style.transform = '';
+      if (portraitBadge) portraitBadge.style.transform = '';
+      bokehOrbs.forEach(orb => { orb.style.transform = ''; });
     });
   }
 
   // ===================================================================
-  // 7. MOBILE MENU TOGGLE
+  // 7. MOBILE MENU TOGGLE (HAMBURGER DRAWER WITH ACCESSIBILITY)
   // ===================================================================
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.getElementById('nav-links');
 
+  function setMobileMenuState(open) {
+    if (!mobileMenuBtn || !navLinks) return;
+    navLinks.classList.toggle('mobile-open', open);
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    mobileMenuBtn.setAttribute('aria-label', open ? 'Close Navigation Menu' : 'Open Navigation Menu');
+    const icon = mobileMenuBtn.querySelector('i');
+    if (icon) icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+  }
+
   if (mobileMenuBtn && navLinks) {
-    mobileMenuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('mobile-open');
-      const isOpen = navLinks.classList.contains('mobile-open');
-      const icon = mobileMenuBtn.querySelector('i');
-      if (icon) icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !navLinks.classList.contains('mobile-open');
+      setMobileMenuState(willOpen);
       playUiSound('blip');
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        navLinks.classList.remove('mobile-open');
-        const icon = mobileMenuBtn.querySelector('i');
-        if (icon) icon.className = 'fa-solid fa-bars';
+        setMobileMenuState(false);
       });
     });
+
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('mobile-open') && !navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        setMobileMenuState(false);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('mobile-open')) {
+        setMobileMenuState(false);
+        mobileMenuBtn.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && navLinks.classList.contains('mobile-open')) {
+        setMobileMenuState(false);
+      }
+    }, { passive: true });
   }
 
   // ===================================================================
@@ -813,30 +857,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ===================================================================
-  // 16. ACTIVE NAV LINK ON SCROLL
-  // ===================================================================
-  const sections = document.querySelectorAll('section[id]');
-  const navItems = document.querySelectorAll('.nav-links .nav-link');
-
-  window.addEventListener('scroll', () => {
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 120;
-      const sectionId = current.getAttribute('id');
-
-      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-        navItems.forEach(item => {
-          item.classList.remove('active');
-          if (item.getAttribute('href') === `#${sectionId}`) {
-            item.classList.add('active');
-          }
-        });
-      }
-    });
-  });
+  // (Active nav link updates handled in unified scroll handler above)
 
   // ===================================================================
   // 17. CLASSY METALLIC GOLD CANVAS CONFETTI
