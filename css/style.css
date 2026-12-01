@@ -783,9 +783,9 @@ main {
   display: inline-block;
   white-space: nowrap !important;
   font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(1.9rem, 4.2vw, 3.9rem);
+  font-size: clamp(1.15rem, 4.2vw, 3.9rem);
   font-weight: 900;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   background: linear-gradient(120deg, #ffffff 0%, #fef3c7 20%, #d4af37 40%, #ffffff 60%, #c5a880 80%, #ffffff 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -2710,7 +2710,7 @@ main {
 }
 
 /* ── 3. Bento & Glass Card Hover Elevation with Light Catch ── */
-.bento-item, .glass-card, .education-card, .distinction-card, .timeline-entry-card {
+.bento-item, .glass-card, .edu-card, .distinction-card, .timeline-entry-card {
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
@@ -2718,7 +2718,7 @@ main {
               opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bento-item:hover, .glass-card:hover, .education-card:hover, .distinction-card:hover {
+.bento-item:hover, .glass-card:hover, .edu-card:hover, .distinction-card:hover {
   transform: translateY(-6px) scale(1.006);
   border-color: rgba(212, 175, 55, 0.48);
   box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.95), 0 0 35px rgba(212, 175, 55, 0.16);
@@ -3053,7 +3053,12 @@ main {
   }
 
   .hero-title {
-    font-size: clamp(1.5rem, 6vw, 2.6rem);
+    font-size: clamp(1.25rem, 5.5vw, 2.6rem);
+  }
+
+  .hero-name-single {
+    font-size: clamp(1.1rem, 5.2vw, 2.3rem);
+    letter-spacing: 0.05em;
   }
 
   .hero-metrics-ribbon {

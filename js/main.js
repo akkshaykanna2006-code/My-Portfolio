@@ -18,7 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. SYNTHESIZED UI SOUND EFFECTS (WEB AUDIO API - ZERO EXTERNAL FILES)
   // ===================================================================
   let audioCtx = null;
-  let isSoundEnabled = localStorage.getItem('akkshay_portfolio_sound') !== 'false';
+  let isSoundEnabled = true;
+  try {
+    isSoundEnabled = localStorage.getItem('akkshay_portfolio_sound') !== 'false';
+  } catch (e) {}
 
   const soundToggleBtn = document.getElementById('sound-toggle-btn');
 
@@ -88,11 +91,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!soundToggleBtn) return;
     const icon = soundToggleBtn.querySelector('i');
     if (isSoundEnabled) {
-      icon.className = 'fa-solid fa-volume-high';
+      if (icon) icon.className = 'fa-solid fa-volume-high';
       soundToggleBtn.classList.remove('sound-off');
       soundToggleBtn.title = 'Sound FX: Enabled (Click to Mute)';
     } else {
-      icon.className = 'fa-solid fa-volume-xmark';
+      if (icon) icon.className = 'fa-solid fa-volume-xmark';
       soundToggleBtn.classList.add('sound-off');
       soundToggleBtn.title = 'Sound FX: Muted (Click to Enable)';
     }
@@ -102,7 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSoundButton();
     soundToggleBtn.addEventListener('click', () => {
       isSoundEnabled = !isSoundEnabled;
-      localStorage.setItem('akkshay_portfolio_sound', isSoundEnabled);
+      try {
+        localStorage.setItem('akkshay_portfolio_sound', isSoundEnabled);
+      } catch (e) {}
       updateSoundButton();
       if (isSoundEnabled) {
         playUiSound('chime');
@@ -202,14 +207,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const sec = document.querySelector(target);
         if (sec) sec.scrollIntoView({ behavior: 'smooth' });
       } else if (action === 'resume') {
-        window.open('resume.html', '_blank');
+        window.open('resume.html', '_blank', 'noopener,noreferrer');
       } else if (action === 'terminal') {
         const termBtn = document.getElementById('terminal-toggle-btn');
         if (termBtn) termBtn.click();
       } else if (action === 'copy-email') {
-        navigator.clipboard.writeText('nairmakkshaykanna006@gmail.com');
-        showToast('Copied email to clipboard!');
-        playUiSound('success');
+        const emailAddr = 'nairmakkshaykanna006@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailAddr).then(() => {
+            showToast('Copied email to clipboard!');
+            playUiSound('success');
+          }).catch(() => {
+            showToast(`Email: ${emailAddr}`);
+          });
+        } else {
+          showToast(`Email: ${emailAddr}`);
+        }
       } else if (action === 'confetti') {
         launchConfetti();
         playUiSound('success');
@@ -268,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===================================================================
   // 6. 3D MULTI-LAYER OPTICAL PARALLAX & DYNAMIC LIGHT SPOTLIGHT
   // ===================================================================
-  const interactiveCards = document.querySelectorAll('.glass-card, .bento-item, .timeline-entry-card, .education-card, .distinction-card, .classy-matcher-card, .classy-contact-card');
+  const interactiveCards = document.querySelectorAll('.glass-card, .bento-item, .timeline-entry-card, .edu-card, .distinction-card, .classy-matcher-card, .classy-contact-card, .classy-project-card, .skill-card');
   interactiveCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -342,16 +355,16 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenuBtn.addEventListener('click', () => {
       navLinks.classList.toggle('mobile-open');
       const isOpen = navLinks.classList.contains('mobile-open');
-      mobileMenuBtn.querySelector('i').className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      const icon = mobileMenuBtn.querySelector('i');
+      if (icon) icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
       playUiSound('blip');
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('mobile-open');
-        if (mobileMenuBtn) {
-          mobileMenuBtn.querySelector('i').className = 'fa-solid fa-bars';
-        }
+        const icon = mobileMenuBtn.querySelector('i');
+        if (icon) icon.className = 'fa-solid fa-bars';
       });
     });
   }
@@ -603,9 +616,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!chatBox) return;
     const bubble = document.createElement('div');
     bubble.className = `chat-entry ${isOutgoing ? 'outgoing' : 'incoming'} chat-msg-animated`;
-    
+
     if (!isOutgoing) {
-      bubble.innerHTML = `<span class="chat-sender">Akkshay Kanna:</span> ${text}`;
+      const senderSpan = document.createElement('span');
+      senderSpan.className = 'chat-sender';
+      senderSpan.textContent = 'Akkshay Kanna:';
+      bubble.appendChild(senderSpan);
+      bubble.appendChild(document.createTextNode(` ${text}`));
     } else {
       bubble.textContent = text;
     }
@@ -740,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let toastTimeout;
 
   function showToast(msg) {
-    if (!toast) return;
+    if (!toast || !toastMessage) return;
     toastMessage.textContent = msg;
     toast.classList.add('show');
 
@@ -753,13 +770,16 @@ document.addEventListener('DOMContentLoaded', () => {
   copyButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const textToCopy = btn.getAttribute('data-copy');
-      if (textToCopy) {
+      if (!textToCopy) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(textToCopy).then(() => {
           showToast(`Copied to clipboard: ${textToCopy}`);
           playUiSound('success');
         }).catch(() => {
-          showToast(`Copied: ${textToCopy}`);
+          showToast(`Contact info: ${textToCopy}`);
         });
+      } else {
+        showToast(`Contact info: ${textToCopy}`);
       }
     });
   });
@@ -771,17 +791,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('contact-name').value;
-      const email = document.getElementById('contact-email').value;
-      const subject = document.getElementById('contact-subject').value;
-      const message = document.getElementById('contact-message').value;
+      const name = (document.getElementById('contact-name')?.value || '').trim();
+      const email = (document.getElementById('contact-email')?.value || '').trim();
+      const subject = (document.getElementById('contact-subject')?.value || '').trim();
+      const message = (document.getElementById('contact-message')?.value || '').trim();
+
+      if (!name || !email || !subject || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Please enter a valid name, email, subject, and message.');
+        return;
+      }
 
       launchConfetti();
       playUiSound('success');
-      showToast("Launching your email client to dispatch message... ✉️");
+      showToast("Launching your email client to dispatch message...");
 
       const mailtoUri = `mailto:nairmakkshaykanna006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Dear Akkshay,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
-      
+
       setTimeout(() => {
         window.location.href = mailtoUri;
       }, 700);
@@ -897,7 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===================================================================
-  // 17. ANIMATED LUXURY METRICS DIGIT COUNTER
+  // 18. ANIMATED LUXURY METRICS DIGIT COUNTER
   // ===================================================================
   const metricDigits = document.querySelectorAll('.metric-digit');
   let metricsAnimated = false;
@@ -945,19 +970,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 18. LUXURY SCROLL REVEAL ENGINE WITH STAGGERED CASCADES
+  // 19. LUXURY SCROLL REVEAL ENGINE WITH STAGGERED CASCADES
   // ===================================================================
   const revealTargets = document.querySelectorAll(`
     .section-badge,
     .section-title,
     .section-subtitle,
-    .about-lead-card,
-    .about-bento-grid > div,
+    .classy-bento-grid > div,
     .classy-matcher-card,
-    .project-editorial-card,
-    .bento-item,
+    .classy-project-card,
     .timeline-entry-card,
-    .education-card,
+    .edu-card,
     .distinction-card,
     .classy-contact-card,
     .classy-form-card
@@ -966,7 +989,7 @@ document.addEventListener('DOMContentLoaded', () => {
   revealTargets.forEach((el) => {
     el.classList.add('classy-reveal');
     const parent = el.parentElement;
-    if (parent && (parent.classList.contains('classy-bento-grid') || parent.classList.contains('about-bento-grid') || parent.classList.contains('editorial-distinctions-grid') || parent.classList.contains('education-editorial-grid'))) {
+    if (parent && (parent.classList.contains('classy-bento-grid') || parent.classList.contains('projects-editorial-grid') || parent.classList.contains('editorial-distinctions-grid') || parent.classList.contains('classy-education-grid'))) {
       const siblings = Array.from(parent.children);
       const childIndex = siblings.indexOf(el);
       if (childIndex >= 0) {
@@ -975,22 +998,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const scrollRevealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-        observer.unobserve(entry.target);
-      }
+  if ('IntersectionObserver' in window) {
+    const scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.05,
+      rootMargin: '0px'
     });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -30px 0px'
-  });
 
-  revealTargets.forEach(el => scrollRevealObserver.observe(el));
+    revealTargets.forEach(el => scrollRevealObserver.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add('is-revealed'));
+  }
 
   // ===================================================================
-  // 19. LIQUID GOLD WAVE RIPPLE ON INTERACTIVE CLICKS
+  // 20. LIQUID GOLD WAVE RIPPLE ON INTERACTIVE CLICKS
   // ===================================================================
   document.querySelectorAll('.btn, .sound-btn, .nav-cta, .matcher-pill, .preset-pill, .skill-tab, .copy-btn').forEach(btn => {
     btn.classList.add('luxury-ripple-host');
@@ -999,10 +1026,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const circle = document.createElement('span');
       const diameter = Math.max(rect.width, rect.height);
       const radius = diameter / 2;
+      const isKeyboardClick = e.clientX === 0 && e.clientY === 0;
+      const clickX = isKeyboardClick ? rect.width / 2 : (e.clientX - rect.left);
+      const clickY = isKeyboardClick ? rect.height / 2 : (e.clientY - rect.top);
 
       circle.style.width = circle.style.height = `${diameter}px`;
-      circle.style.left = `${e.clientX - rect.left - radius}px`;
-      circle.style.top = `${e.clientY - rect.top - radius}px`;
+      circle.style.left = `${clickX - radius}px`;
+      circle.style.top = `${clickY - radius}px`;
       circle.classList.add('luxury-ripple');
 
       const existingRipple = btn.querySelector('.luxury-ripple');

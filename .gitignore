@@ -1,0 +1,11 @@
+# Private TLS certificates and local secrets
+certs/
+*.key
+*.pem
+*.crt
+*.p12
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+node_modules/

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Resume - Akkshay Kanna M | MCA (AI & Data Science)</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -18,7 +19,7 @@
     <a href="index.html" class="action-btn back-btn">
       <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
     </a>
-    <button onclick="window.print()" class="action-btn print-btn">
+    <button type="button" id="print-resume-btn" class="action-btn print-btn">
       <i class="fa-solid fa-print"></i> Print / Save as PDF
     </button>
   </div>
@@ -36,7 +37,7 @@
         <span class="sep">•</span>
         <a href="mailto:nairmakkshaykanna006@gmail.com"><i class="fa-solid fa-envelope"></i> nairmakkshaykanna006@gmail.com</a>
         <span class="sep">•</span>
-        <a href="https://linkedin.com/in/m-akkshay-kanna" target="_blank"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/m-akkshay-kanna</a>
+        <a href="https://linkedin.com/in/m-akkshay-kanna" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/m-akkshay-kanna</a>
         <span class="sep">•</span>
         <span><i class="fa-solid fa-location-dot"></i> Erode, Tamil Nadu, India</span>
       </div>
@@ -207,5 +208,6 @@
 
   </div>
 
+  <script src="js/resume.js"></script>
 </body>
 </html>

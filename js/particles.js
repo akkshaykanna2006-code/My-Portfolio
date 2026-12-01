@@ -17,9 +17,9 @@
   function getParticleCount() {
     const area = window.innerWidth * window.innerHeight;
     if (window.innerWidth < 768) {
-      return Math.floor(area / 16000);
+      return Math.max(Math.floor(area / 16000), 18);
     }
-    return Math.min(Math.floor(area / 11000), 95);
+    return Math.min(Math.max(Math.floor(area / 11000), 25), 95);
   }
 
   function resize() {
@@ -41,7 +41,7 @@
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(223, 180, 125, ${this.alpha * 0.8})`;
+      ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha * 0.7})`;
       ctx.fill();
     }
 
@@ -53,13 +53,13 @@
       if (this.x < 0 || this.x > width) this.vx *= -1;
       if (this.y < 0 || this.y > height) this.vy *= -1;
 
-      // Mouse interactive push
+      // Mouse interactive push (guard distance > 0 to avoid NaN division)
       if (mouse.x !== null && mouse.y !== null) {
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
         const distance = Math.hypot(dx, dy);
 
-        if (distance < mouse.radius) {
+        if (distance > 0 && distance < mouse.radius) {
           const force = (mouse.radius - distance) / mouse.radius;
           const directionX = (dx / distance) * force * 2.2;
           const directionY = (dy / distance) * force * 2.2;
@@ -90,9 +90,9 @@
         const distance = Math.hypot(dx, dy);
 
         if (distance < maxDistance) {
-          const opacity = (1 - distance / maxDistance) * 0.22;
+          const opacity = (1 - distance / maxDistance) * 0.18;
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(223, 180, 125, ${opacity})`;
+          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity})`;
           ctx.lineWidth = 0.7;
           ctx.moveTo(particles[a].x, particles[a].y);
           ctx.lineTo(particles[b].x, particles[b].y);

@@ -142,7 +142,7 @@
 <div class="cmd-response">
   <p>📧 Email:    <a href="mailto:nairmakkshaykanna006@gmail.com" style="color: var(--accent-gold);">nairmakkshaykanna006@gmail.com</a></p>
   <p>📱 Telephone: +91 99946 10185</p>
-  <p>💼 LinkedIn: <a href="https://linkedin.com/in/m-akkshay-kanna" target="_blank" style="color: var(--accent-gold);">linkedin.com/in/m-akkshay-kanna</a></p>
+  <p>💼 LinkedIn: <a href="https://linkedin.com/in/m-akkshay-kanna" target="_blank" rel="noopener noreferrer" style="color: var(--accent-gold);">linkedin.com/in/m-akkshay-kanna</a></p>
   <p>📍 Location: Erode & Kochi, India</p>
 </div>`,
 
@@ -179,24 +179,40 @@
     commandHistory.push(trimmed);
     historyIndex = commandHistory.length;
 
-    const [cmd, ...args] = trimmed.toLowerCase().split(' ');
+    const [cmd, ...args] = trimmed.toLowerCase().split(/\s+/);
 
     const commandLog = document.createElement('div');
     commandLog.className = 'term-cmd-log';
-    commandLog.innerHTML = `<span class="term-prompt">guest@akkshay:~$</span> <span class="term-entered">${trimmed}</span>`;
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'term-prompt';
+    promptSpan.textContent = 'guest@akkshay:~$';
+    const enteredSpan = document.createElement('span');
+    enteredSpan.className = 'term-entered';
+    enteredSpan.textContent = ` ${trimmed}`;
+    commandLog.appendChild(promptSpan);
+    commandLog.appendChild(enteredSpan);
     termOutput.appendChild(commandLog);
 
-    let responseHtml = '';
     if (COMMANDS[cmd]) {
-      responseHtml = COMMANDS[cmd](args);
+      const responseHtml = COMMANDS[cmd](args);
+      if (cmd !== 'clear' && responseHtml) {
+        const resultDiv = document.createElement('div');
+        resultDiv.className = 'term-result';
+        resultDiv.innerHTML = responseHtml;
+        termOutput.appendChild(resultDiv);
+      }
     } else {
-      responseHtml = `<p style="color: #ef4444;">Command not recognized: '${trimmed}'. Type <span class="term-cmd">help</span> for assistance.</p>`;
-    }
-
-    if (cmd !== 'clear' && responseHtml) {
       const resultDiv = document.createElement('div');
       resultDiv.className = 'term-result';
-      resultDiv.innerHTML = responseHtml;
+      const errP = document.createElement('p');
+      errP.style.color = '#ef4444';
+      errP.appendChild(document.createTextNode(`Command not recognized: '${trimmed}'. Type `));
+      const helpSpan = document.createElement('span');
+      helpSpan.className = 'term-cmd';
+      helpSpan.textContent = 'help';
+      errP.appendChild(helpSpan);
+      errP.appendChild(document.createTextNode(' for assistance.'));
+      resultDiv.appendChild(errP);
       termOutput.appendChild(resultDiv);
     }
 
