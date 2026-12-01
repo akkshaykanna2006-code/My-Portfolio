@@ -9,3 +9,16 @@ certs/
 .DS_Store
 Thumbs.db
 node_modules/
+
+# SSL certificates
+certs/
+
+# Private keys
+*.key
+
+# Environment variables
+.env
+.env.local
+
+# Dependencies
+node_modules/
