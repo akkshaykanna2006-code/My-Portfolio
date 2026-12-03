@@ -452,6 +452,10 @@ strong {
   display: none;
 }
 
+.mobile-nav-cta {
+  display: none;
+}
+
 .no-mobile {
   display: inline-flex;
 }
@@ -2458,7 +2462,7 @@ main {
 
 .footer-left {
   flex: 1;
-  min-width: 240px;
+  min-width: min(240px, 100%);
 }
 
 .footer-brand {
@@ -3123,6 +3127,20 @@ main {
     display: none;
   }
 
+  .mobile-nav-cta {
+    display: flex;
+    margin-top: 8px;
+    background: var(--gradient-gold);
+    color: #000 !important;
+    font-weight: 700;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-nav-cta::after {
+    display: none;
+  }
+
   .hero-section::before {
     width: 100%;
     opacity: 0.65;
@@ -3193,6 +3211,11 @@ main {
 
   .footer-container {
     padding: 0 76px 0 20px;
+  }
+
+  .footer-left {
+    min-width: 0;
+    width: 100%;
   }
 
   .footer-right {
