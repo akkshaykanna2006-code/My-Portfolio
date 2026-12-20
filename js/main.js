@@ -839,6 +839,14 @@ document.addEventListener('DOMContentLoaded', () => {
       summary: 'Certificate of Participation awarded to Akkshay Kanna M (Amrita Vishwa Vidyapeetham) for actively participating in the two-day workshop "AI NextGen Summit: Empowering Educators, Researchers, and Developers with Next-Generation AI Tools" organized by the School of Computer Science and Engineering (SCOPE), VIT Vellore.',
       imgSrc: 'assets/ai-nextgen-summit-vit-2026.jpg',
       imgAlt: 'Certificate of Participation - AI NextGen Summit Two-Day Workshop at VIT Vellore NEXAI 2026 for Akkshay Kanna M'
+    },
+    'kerala-cyber-responder': {
+      badge: 'Cyber Safety Certification',
+      title: 'Cyber First Responder Awareness Programme',
+      issuer: 'Kerala Police (Cyber Operations & Cyber Division) • CLICK Initiative',
+      summary: 'Certificate awarded to Akkshay Kanna M by Kerala Police (signed by ADGP Cyber Operations and DGP & State Police Chief) in recognition of completing the Cyber First Responder Awareness Programme and taking the Cyber Safety Pledge.',
+      imgSrc: 'assets/kerala-police-cyber-first-responder.jpg',
+      imgAlt: 'Kerala Police Cyber First Responder Awareness Programme Certificate awarded to Akkshay Kanna M'
     }
   };
 

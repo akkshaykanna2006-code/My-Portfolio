@@ -131,6 +131,7 @@
   <p>• <strong>Google Student Ambassador Program 2026:</strong> My 2027: Make It Happen Night (Gemini, Nano Banana & Lyria)</p>
   <p>• <strong>Infosys Springboard:</strong> C Programming, IoT Platforms, Intro to AI</p>
   <p>• <strong>AI NextGen Summit:</strong> Workshop on Next-Gen Developer AI Tools</p>
+  <p>• <strong>Kerala Police Cyber Division:</strong> Cyber First Responder Awareness Programme (CLICK)</p>
   <p>• <strong>Executive Mandates:</strong> Students Placement Coordinator (SPC), Fine Arts Chairman, NSS Member</p>
   <p>• <strong>Sports & Culture:</strong> District Winner in Throw Ball, Softball, Dance; 2nd Runner-up Shot Put</p>
 </div>`,
