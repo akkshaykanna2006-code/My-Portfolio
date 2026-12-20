@@ -807,6 +807,22 @@ document.addEventListener('DOMContentLoaded', () => {
       summary: 'Awarded to Akkshay Kanna M for actively participating in the Product Trial organised under the Google Student Ambassador Program 2026 — exploring Gemini for goal planning, creating a vision board with Nano Banana, and generating an original motivational track with Lyria.',
       imgSrc: 'assets/google-student-ambassador-2026.jpg',
       imgAlt: 'Google Student Ambassador Program 2026 - My 2027: Make It Happen Night Certificate of Participation for Akkshay Kanna M'
+    },
+    'infosys-c': {
+      badge: 'Infosys Springboard Certification',
+      title: 'Course Completion: Programming in C',
+      issuer: 'Infosys Springboard • Issued July 6, 2026',
+      summary: 'Course Completion Certificate awarded to M. Akkshay Kanna for successfully completing Programming in C via Infosys Springboard (verifiable via Infosys OnWingspan QR verification).',
+      imgSrc: 'assets/infosys-programming-in-c.jpg',
+      imgAlt: 'Infosys Springboard Course Completion Certificate - Programming in C awarded to M. Akkshay Kanna on July 6, 2026'
+    },
+    'infosys-iot': {
+      badge: 'Infosys Springboard Certification',
+      title: 'Course Completion: IoT Platforms Overview',
+      issuer: 'Infosys Springboard • Issued August 3, 2026',
+      summary: 'Course Completion Certificate awarded to M. Akkshay Kanna for successfully completing IoT Platforms Overview via Infosys Springboard (verifiable via Infosys OnWingspan QR verification).',
+      imgSrc: 'assets/infosys-iot-platforms-overview.jpg',
+      imgAlt: 'Infosys Springboard Course Completion Certificate - IoT Platforms Overview awarded to M. Akkshay Kanna on August 3, 2026'
     }
   };
 
