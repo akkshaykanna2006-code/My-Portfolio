@@ -823,6 +823,14 @@ document.addEventListener('DOMContentLoaded', () => {
       summary: 'Course Completion Certificate awarded to M. Akkshay Kanna for successfully completing IoT Platforms Overview via Infosys Springboard (verifiable via Infosys OnWingspan QR verification).',
       imgSrc: 'assets/infosys-iot-platforms-overview.jpg',
       imgAlt: 'Infosys Springboard Course Completion Certificate - IoT Platforms Overview awarded to M. Akkshay Kanna on August 3, 2026'
+    },
+    'ai-nextgen-vit-2026': {
+      badge: "NEXAI'26 Industry Academia Conclave",
+      title: 'AI NextGen Summit: Next-Generation AI Tools',
+      issuer: 'Vellore Institute of Technology (VIT), SCOPE • October 21–22, 2026',
+      summary: 'Certificate of Participation awarded to Akkshay Kanna M (Amrita Vishwa Vidyapeetham) for actively participating in the two-day workshop "AI NextGen Summit: Empowering Educators, Researchers, and Developers with Next-Generation AI Tools" organized by the School of Computer Science and Engineering (SCOPE), VIT Vellore.',
+      imgSrc: 'assets/ai-nextgen-summit-vit-2026.jpg',
+      imgAlt: 'Certificate of Participation - AI NextGen Summit Two-Day Workshop at VIT Vellore NEXAI 2026 for Akkshay Kanna M'
     }
   };
 
