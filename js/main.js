@@ -824,6 +824,14 @@ document.addEventListener('DOMContentLoaded', () => {
       imgSrc: 'assets/infosys-iot-platforms-overview.jpg',
       imgAlt: 'Infosys Springboard Course Completion Certificate - IoT Platforms Overview awarded to M. Akkshay Kanna on August 3, 2026'
     },
+    'infosys-ai': {
+      badge: 'Infosys Springboard Certification',
+      title: 'Course Completion: Introduction to Artificial Intelligence',
+      issuer: 'Infosys Springboard • Completed Oct 26, 2026 (Issued Dec 20, 2026)',
+      summary: 'Course Completion Certificate awarded to M. Akkshay Kanna for successfully completing Introduction to Artificial Intelligence via Infosys Springboard (verifiable via Infosys OnWingspan QR verification).',
+      imgSrc: 'assets/infosys-intro-to-ai.jpg',
+      imgAlt: 'Infosys Springboard Course Completion Certificate - Introduction to Artificial Intelligence awarded to M. Akkshay Kanna on October 26, 2026'
+    },
     'ai-nextgen-vit-2026': {
       badge: "NEXAI'26 Industry Academia Conclave",
       title: 'AI NextGen Summit: Next-Generation AI Tools',
