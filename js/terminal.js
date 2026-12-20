@@ -128,6 +128,7 @@
 
     achievements: () => `
 <div class="cmd-response">
+  <p>• <strong>Google Student Ambassador Program 2026:</strong> My 2027: Make It Happen Night (Gemini, Nano Banana & Lyria)</p>
   <p>• <strong>Infosys Springboard:</strong> C Programming, IoT Platforms, Intro to AI</p>
   <p>• <strong>AI NextGen Summit:</strong> Workshop on Next-Gen Developer AI Tools</p>
   <p>• <strong>Executive Mandates:</strong> Students Placement Coordinator (SPC), Fine Arts Chairman, NSS Member</p>

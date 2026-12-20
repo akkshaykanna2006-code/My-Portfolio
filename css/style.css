@@ -2173,6 +2173,62 @@ main {
   line-height: 1.6;
 }
 
+.honor-item-featured {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: rgba(212, 175, 55, 0.03);
+}
+
+.honor-content {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cert-preview-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Certificate Lightbox Modal Elements */
+.cert-modal-badge-wrap {
+  margin-bottom: 12px;
+}
+
+.cert-modal-title {
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  margin-bottom: 6px;
+}
+
+.cert-modal-issuer {
+  font-size: 0.88rem;
+  color: var(--accent-gold);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.cert-modal-frame {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.cert-modal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.cert-modal-summary {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
 /* --------------------------------------------------
    CONTACT SECTION
    -------------------------------------------------- */

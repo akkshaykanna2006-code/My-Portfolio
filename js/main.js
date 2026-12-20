@@ -790,7 +790,73 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('open');
     });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        modal.classList.remove('open');
+      }
+    });
   }
+
+  // Certificate Modal Viewer
+  const CERT_DETAILS = {
+    'google-ambassador-2026': {
+      badge: 'Google Student Ambassador Program 2026',
+      title: 'My 2027: Make It Happen Night',
+      issuer: 'Google • Issued December 14, 2026',
+      summary: 'Awarded to Akkshay Kanna M for actively participating in the Product Trial organised under the Google Student Ambassador Program 2026 — exploring Gemini for goal planning, creating a vision board with Nano Banana, and generating an original motivational track with Lyria.',
+      imgSrc: 'assets/google-student-ambassador-2026.jpg',
+      imgAlt: 'Google Student Ambassador Program 2026 - My 2027: Make It Happen Night Certificate of Participation for Akkshay Kanna M'
+    }
+  };
+
+  document.querySelectorAll('.cert-modal-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const certKey = btn.getAttribute('data-cert');
+      const cert = CERT_DETAILS[certKey];
+      if (!cert || !modal || !modalBody) return;
+
+      playUiSound('chime');
+      modalBody.innerHTML = '';
+
+      const badgeWrap = document.createElement('div');
+      badgeWrap.className = 'cert-modal-badge-wrap';
+      const badge = document.createElement('span');
+      badge.className = 'gold-badge';
+      badge.textContent = cert.badge;
+      badgeWrap.appendChild(badge);
+
+      const title = document.createElement('h2');
+      title.className = 'cert-modal-title';
+      title.textContent = cert.title;
+
+      const issuer = document.createElement('p');
+      issuer.className = 'cert-modal-issuer';
+      issuer.textContent = cert.issuer;
+
+      const frame = document.createElement('div');
+      frame.className = 'cert-modal-frame';
+      const img = document.createElement('img');
+      img.src = cert.imgSrc;
+      img.alt = cert.imgAlt;
+      img.className = 'cert-modal-img';
+      img.loading = 'eager';
+      img.decoding = 'async';
+      frame.appendChild(img);
+
+      const summary = document.createElement('p');
+      summary.className = 'cert-modal-summary';
+      summary.textContent = cert.summary;
+
+      modalBody.appendChild(badgeWrap);
+      modalBody.appendChild(title);
+      modalBody.appendChild(issuer);
+      modalBody.appendChild(frame);
+      modalBody.appendChild(summary);
+
+      modal.classList.add('open');
+    });
+  });
 
   // ===================================================================
   // 14. COPY TO CLIPBOARD & TOAST
