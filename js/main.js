@@ -241,40 +241,61 @@ document.addEventListener('DOMContentLoaded', () => {
   const navItems = document.querySelectorAll('.nav-links .nav-link');
   const circumference = 131.95; // 2 * Math.PI * 21
 
+  let sectionRanges = [];
+  function cacheSectionRanges() {
+    sectionRanges = Array.from(sections).map(sec => ({
+      id: sec.getAttribute('id'),
+      top: sec.offsetTop - 130,
+      bottom: sec.offsetTop - 130 + sec.offsetHeight
+    }));
+  }
+  cacheSectionRanges();
+  window.addEventListener('resize', cacheSectionRanges, { passive: true });
+  window.addEventListener('load', cacheSectionRanges, { passive: true });
+
   let scrollTicking = false;
+  let lastActiveId = '';
+  let lastScrolled = false;
+  let lastTopVisible = false;
+
   function handleScrollUpdate() {
     scrollTicking = false;
+    // Read phase first (prevents forced synchronous layout)
     const currentY = window.scrollY || window.pageYOffset;
     const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = totalHeight > 0 ? Math.min(Math.max(currentY / totalHeight, 0), 1) : 0;
 
-    if (totalHeight > 0) {
-      const scrollPercent = Math.min(Math.max(currentY / totalHeight, 0), 1);
-      if (progressBar) progressBar.style.width = `${scrollPercent * 100}%`;
-
-      if (progressCircle) {
-        progressCircle.style.strokeDashoffset = circumference - (scrollPercent * circumference);
+    let activeId = lastActiveId;
+    for (let i = 0; i < sectionRanges.length; i++) {
+      const r = sectionRanges[i];
+      if (currentY >= r.top && currentY < r.bottom) {
+        activeId = r.id;
+        break;
       }
     }
 
-    if (navbarEl) {
-      navbarEl.classList.toggle('scrolled', currentY > 60);
+    // Write phase only when values actually changed
+    if (progressBar) progressBar.style.width = `${(scrollPercent * 100).toFixed(2)}%`;
+    if (progressCircle) progressCircle.style.strokeDashoffset = (circumference - (scrollPercent * circumference)).toFixed(2);
+
+    const isScrolled = currentY > 60;
+    if (navbarEl && isScrolled !== lastScrolled) {
+      lastScrolled = isScrolled;
+      navbarEl.classList.toggle('scrolled', isScrolled);
     }
 
-    if (backToTopBtn) {
-      backToTopBtn.classList.toggle('visible', currentY > 400);
+    const isTopVisible = currentY > 400;
+    if (backToTopBtn && isTopVisible !== lastTopVisible) {
+      lastTopVisible = isTopVisible;
+      backToTopBtn.classList.toggle('visible', isTopVisible);
     }
 
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 130;
-      const sectionId = current.getAttribute('id');
-
-      if (currentY >= sectionTop && currentY < sectionTop + sectionHeight) {
-        navItems.forEach(item => {
-          item.classList.toggle('active', item.getAttribute('href') === `#${sectionId}`);
-        });
-      }
-    });
+    if (activeId !== lastActiveId) {
+      lastActiveId = activeId;
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === `#${activeId}`);
+      });
+    }
   }
 
   window.addEventListener('scroll', () => {
@@ -301,62 +322,75 @@ document.addEventListener('DOMContentLoaded', () => {
   const interactiveCards = document.querySelectorAll('.glass-card, .bento-item, .timeline-entry-card, .edu-card, .distinction-card, .classy-matcher-card, .classy-contact-card, .classy-project-card, .skill-card');
   if (hasFinePointer && !prefersReducedMotion) {
     interactiveCards.forEach(card => {
+      let cardRaf = 0;
+      let latestX = 0;
+      let latestY = 0;
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+        latestX = e.clientX - rect.left;
+        latestY = e.clientY - rect.top;
+        if (!cardRaf) {
+          cardRaf = requestAnimationFrame(() => {
+            cardRaf = 0;
+            card.style.setProperty('--mouse-x', `${latestX}px`);
+            card.style.setProperty('--mouse-y', `${latestY}px`);
+          });
+        }
       }, { passive: true });
     });
   }
 
-  // Portrait 3D Multi-Layer Optical Parallax with Specular Glare Tracking
+  // Portrait 3D Multi-Layer Optical Parallax with Specular Glare Tracking (rAF-throttled)
   const portraitWrap = document.getElementById('portrait-stage');
   const portraitImg = document.getElementById('profile-img');
   const portraitBadge = document.getElementById('portrait-badge-bottom');
   const bokehOrbs = document.querySelectorAll('.portrait-bokeh');
 
   if (portraitWrap && hasFinePointer && !prefersReducedMotion) {
+    let portraitRaf = 0;
+    let pX = 0;
+    let pY = 0;
+    let pPctX = 50;
+    let pPctY = 50;
+
     portraitWrap.addEventListener('mousemove', (e) => {
       const rect = portraitWrap.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      pX = (e.clientX - rect.left) / rect.width - 0.5;
+      pY = (e.clientY - rect.top) / rect.height - 0.5;
+      pPctX = ((e.clientX - rect.left) / rect.width) * 100;
+      pPctY = ((e.clientY - rect.top) / rect.height) * 100;
 
-      const tiltX = (-y * 12).toFixed(2);
-      const tiltY = (x * 14).toFixed(2);
+      if (!portraitRaf) {
+        portraitRaf = requestAnimationFrame(() => {
+          portraitRaf = 0;
+          const tiltX = (-pY * 12).toFixed(2);
+          const tiltY = (pX * 14).toFixed(2);
+          portraitWrap.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.018, 1.018, 1.018)`;
 
-      // Stage outer tilt in 3D space
-      portraitWrap.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.018, 1.018, 1.018)`;
+          if (portraitImg) {
+            portraitImg.style.transform = `scale(1.05) translate3d(${(-pX * 14).toFixed(1)}px, ${(-pY * 14).toFixed(1)}px, 0)`;
+          }
 
-      // Photo reverse parallax: creates holographic depth in the frame
-      if (portraitImg) {
-        const imgPxX = (-x * 14).toFixed(1);
-        const imgPxY = (-y * 14).toFixed(1);
-        portraitImg.style.transform = `scale(1.05) translate3d(${imgPxX}px, ${imgPxY}px, 0)`;
+          if (portraitBadge && window.innerWidth > 768) {
+            portraitBadge.style.transform = `translate3d(${(pX * 16).toFixed(1)}px, ${(pY * 16).toFixed(1)}px, 35px)`;
+          }
+
+          bokehOrbs.forEach((orb, i) => {
+            const factor = (i + 1) * 7;
+            orb.style.transform = `translate3d(${(pX * factor).toFixed(1)}px, ${(pY * factor).toFixed(1)}px, 0)`;
+          });
+
+          portraitWrap.style.setProperty('--portrait-glare-x', `${pPctX.toFixed(1)}%`);
+          portraitWrap.style.setProperty('--portrait-glare-y', `${pPctY.toFixed(1)}%`);
+        });
       }
-
-      // Badge parallax: floats forward in 3D (only when overlaid on desktop)
-      if (portraitBadge && window.innerWidth > 768) {
-        const badgeX = (x * 16).toFixed(1);
-        const badgeY = (y * 16).toFixed(1);
-        portraitBadge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 35px)`;
-      }
-
-      // Bokeh orbs drifting with inertia
-      bokehOrbs.forEach((orb, i) => {
-        const factor = (i + 1) * 7;
-        orb.style.transform = `translate3d(${(x * factor).toFixed(1)}px, ${(y * factor).toFixed(1)}px, 0)`;
-      });
-
-      // Glare reflection position
-      const glareX = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
-      const glareY = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-      portraitWrap.style.setProperty('--portrait-glare-x', `${glareX}%`);
-      portraitWrap.style.setProperty('--portrait-glare-y', `${glareY}%`);
     }, { passive: true });
 
     portraitWrap.addEventListener('mouseleave', () => {
+      if (portraitRaf) {
+        cancelAnimationFrame(portraitRaf);
+        portraitRaf = 0;
+      }
       portraitWrap.style.transform = '';
       if (portraitImg) portraitImg.style.transform = '';
       if (portraitBadge) portraitBadge.style.transform = '';

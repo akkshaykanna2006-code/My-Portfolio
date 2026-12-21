@@ -23,7 +23,10 @@
 
     if (targetState) {
       terminalDrawer.classList.add('open');
-      setTimeout(() => termInput.focus(), 150);
+      setTimeout(() => {
+        termInput.focus({ preventScroll: true });
+        if (termBody) termBody.scrollTop = termBody.scrollHeight;
+      }, 150);
     } else {
       terminalDrawer.classList.remove('open');
     }
@@ -35,6 +38,36 @@
 
   if (closeBtn) closeBtn.addEventListener('click', () => toggleTerminal(false));
   if (closeX) closeX.addEventListener('click', () => toggleTerminal(false));
+
+  if (termBody) {
+    termBody.addEventListener('click', (e) => {
+      const clickedCmd = e.target.closest('.term-cmd');
+      if (clickedCmd) {
+        const cmdText = clickedCmd.textContent.trim();
+        if (cmdText && COMMANDS[cmdText.toLowerCase()]) {
+          executeCommand(cmdText);
+          termInput.focus({ preventScroll: true });
+          return;
+        }
+      }
+      if (e.target.closest('a')) return;
+      const sel = window.getSelection ? window.getSelection().toString() : '';
+      if (!sel) {
+        termInput.focus({ preventScroll: true });
+      }
+    });
+
+    termBody.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('term-cmd')) {
+        e.preventDefault();
+        const cmdText = e.target.textContent.trim();
+        if (cmdText && COMMANDS[cmdText.toLowerCase()]) {
+          executeCommand(cmdText);
+          termInput.focus({ preventScroll: true });
+        }
+      }
+    });
+  }
 
   // Global Keyboard Shortcut: Ctrl + ` or F2
   window.addEventListener('keydown', (e) => {
@@ -49,11 +82,12 @@
   const COMMANDS = {
     help: () => `
 <div class="cmd-response">
-  <p><span class="term-cmd">Available Executive Commands:</span></p>
+  <p><strong style="color: var(--accent-gold);">Available Executive Commands (Click or Type):</strong></p>
   <ul style="list-style: none; padding-left: 8px; line-height: 1.8;">
+    <li><span class="term-cmd">whoami</span>       - Session identity banner</li>
     <li><span class="term-cmd">about</span>        - Executive overview of Akkshay Kanna M</li>
     <li><span class="term-cmd">skills</span>       - Technical competencies & programming languages</li>
-    <li><span class="term-cmd">projects</span>     - Selected works: ScamShield AI & Real-Time Chat</li>
+    <li><span class="term-cmd">projects</span>     - Selected works: Real-Time Chat & ScamShield AI</li>
     <li><span class="term-cmd">experience</span>   - Pinnacle Systems front-end internship</li>
     <li><span class="term-cmd">education</span>    - MCA (AI & Data Science) Amrita & BCA Kongu</li>
     <li><span class="term-cmd">match</span>        - Recruiter alignment evaluation</li>
@@ -218,7 +252,11 @@
       termOutput.appendChild(resultDiv);
     }
 
-    termBody.scrollTop = termBody.scrollHeight;
+    if (termBody) {
+      requestAnimationFrame(() => {
+        termBody.scrollTop = termBody.scrollHeight;
+      });
+    }
   }
 
   termInput.addEventListener('keydown', (e) => {

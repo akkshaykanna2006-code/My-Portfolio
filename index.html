@@ -1314,15 +1314,22 @@
       <div class="terminal-body" id="terminal-body">
         <div class="term-welcome">
           <p>Welcome to <strong>Akkshay Kanna's Executive Terminal</strong> [Version 3.0.0]</p>
-          <p>Type <span class="term-cmd">help</span> for commands, or test <span class="term-cmd">skills</span>, <span
-              class="term-cmd">projects</span>, <span class="term-cmd">match</span>, <span class="term-cmd">hire</span>.
+          <p>Type or click any command: <span class="term-cmd" role="button" tabindex="0">help</span>, <span
+              class="term-cmd" role="button" tabindex="0">about</span>, <span class="term-cmd" role="button"
+              tabindex="0">skills</span>, <span class="term-cmd" role="button" tabindex="0">projects</span>, <span
+              class="term-cmd" role="button" tabindex="0">experience</span>, <span class="term-cmd" role="button"
+              tabindex="0">education</span>, <span class="term-cmd" role="button" tabindex="0">achievements</span>,
+            <span class="term-cmd" role="button" tabindex="0">match</span>, <span class="term-cmd" role="button"
+              tabindex="0">contact</span>, <span class="term-cmd" role="button" tabindex="0">hire</span>, <span
+              class="term-cmd" role="button" tabindex="0">clear</span>.
           </p>
           <p>--------------------------------------------------</p>
         </div>
         <div id="term-output"></div>
         <div class="term-input-line">
           <span class="term-prompt">guest@akkshay:~$</span>
-          <input type="text" id="term-input" autocomplete="off" spellcheck="false">
+          <input type="text" id="term-input" autocomplete="off" spellcheck="false"
+            placeholder="Type a command (e.g. help, skills, match)..." aria-label="Terminal Command Input">
         </div>
       </div>
     </div>

@@ -19,9 +19,9 @@
   function getParticleCount() {
     const area = window.innerWidth * window.innerHeight;
     if (window.innerWidth < 768) {
-      return Math.min(Math.max(Math.floor(area / 20000), 16), 34);
+      return Math.min(Math.max(Math.floor(area / 22000), 14), 24);
     }
-    return Math.min(Math.max(Math.floor(area / 11000), 25), 95);
+    return Math.min(Math.max(Math.floor(area / 16000), 24), 64);
   }
 
   function resize(forceInit = false) {
@@ -64,18 +64,18 @@
       if (this.x < 0 || this.x > width) this.vx *= -1;
       if (this.y < 0 || this.y > height) this.vy *= -1;
 
-      // Mouse interactive push (guard distance > 0 to avoid NaN division)
+      // Mouse interactive push using squared distance (avoids repeated Math.sqrt)
       if (mouse.x !== null && mouse.y !== null) {
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
-        const distance = Math.hypot(dx, dy);
+        const distSq = dx * dx + dy * dy;
+        const maxSq = mouse.radius * mouse.radius;
 
-        if (distance > 0 && distance < mouse.radius) {
+        if (distSq > 0 && distSq < maxSq) {
+          const distance = Math.sqrt(distSq);
           const force = (mouse.radius - distance) / mouse.radius;
-          const directionX = (dx / distance) * force * 2.2;
-          const directionY = (dy / distance) * force * 2.2;
-          this.x -= directionX;
-          this.y -= directionY;
+          this.x -= (dx / distance) * force * 2.2;
+          this.y -= (dy / distance) * force * 2.2;
         }
       }
 
@@ -92,21 +92,24 @@
   }
 
   function connectParticles() {
-    const maxDistance = 125;
+    const maxDistance = 120;
+    const maxDistSq = maxDistance * maxDistance;
+    ctx.lineWidth = 0.7;
 
     for (let a = 0; a < particles.length; a++) {
+      const pa = particles[a];
       for (let b = a + 1; b < particles.length; b++) {
-        const dx = particles[a].x - particles[b].x;
-        const dy = particles[a].y - particles[b].y;
-        const distance = Math.hypot(dx, dy);
+        const pb = particles[b];
+        const dx = pa.x - pb.x;
+        const dy = pa.y - pb.y;
+        const distSq = dx * dx + dy * dy;
 
-        if (distance < maxDistance) {
-          const opacity = (1 - distance / maxDistance) * 0.18;
+        if (distSq < maxDistSq) {
+          const opacity = (1 - Math.sqrt(distSq) / maxDistance) * 0.18;
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity})`;
-          ctx.lineWidth = 0.7;
-          ctx.moveTo(particles[a].x, particles[a].y);
-          ctx.lineTo(particles[b].x, particles[b].y);
+          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity.toFixed(3)})`;
+          ctx.moveTo(pa.x, pa.y);
+          ctx.lineTo(pb.x, pb.y);
           ctx.stroke();
         }
       }
@@ -126,6 +129,10 @@
       drawStaticFrame();
       return;
     }
+    if (document.hidden) {
+      animFrameId = null;
+      return;
+    }
     ctx.clearRect(0, 0, width, height);
 
     for (let i = 0; i < particles.length; i++) {
@@ -135,6 +142,12 @@
     connectParticles();
     animFrameId = requestAnimationFrame(animate);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !prefersReducedMotion && animFrameId === null) {
+      animFrameId = requestAnimationFrame(animate);
+    }
+  });
 
   // Event Listeners (debounced resize for mobile performance)
   let resizeTimer = null;
